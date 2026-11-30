@@ -1,0 +1,167 @@
+wb_code,ind_code,period_date,value
+AGO,Diesel Price,2026-11-23,0.458
+ARE,Diesel Price,2026-11-23,1.293
+ARG,Diesel Price,2026-11-23,1.536
+AUS,Diesel Price,2026-11-23,1.727
+AUT,Diesel Price,2026-11-23,2.178
+BEL,Diesel Price,2026-11-23,2.400
+BGD,Diesel Price,2026-11-23,1.084
+BGR,Diesel Price,2026-11-23,2.002
+BHR,Diesel Price,2026-11-23,0.607
+BLR,Diesel Price,2026-11-23,0.912
+BOL,Diesel Price,2026-11-23,1.749
+BRA,Diesel Price,2026-11-23,1.233
+CAN,Diesel Price,2026-11-23,1.642
+CHE,Diesel Price,2026-11-23,2.731
+CHL,Diesel Price,2026-11-23,1.424
+CIV,Diesel Price,2026-11-23,1.212
+CMR,Diesel Price,2026-11-23,1.384
+COD,Diesel Price,2026-11-23,1.156
+COL,Diesel Price,2026-11-23,0.850
+CRI,Diesel Price,2026-11-23,1.817
+CZE,Diesel Price,2026-11-23,1.994
+DEU,Diesel Price,2026-11-23,2.306
+DNK,Diesel Price,2026-11-23,2.781
+ECU,Diesel Price,2026-11-23,0.809
+EGY,Diesel Price,2026-11-23,0.378
+ESP,Diesel Price,2026-11-23,1.928
+EST,Diesel Price,2026-11-23,2.194
+ETH,Diesel Price,2026-11-23,1.101
+FIN,Diesel Price,2026-11-23,2.769
+FRA,Diesel Price,2026-11-23,2.301
+GBR,Diesel Price,2026-11-23,2.535
+GHA,Diesel Price,2026-11-23,1.526
+GRC,Diesel Price,2026-11-23,2.188
+GTM,Diesel Price,2026-11-23,1.379
+HND,Diesel Price,2026-11-23,1.476
+HRV,Diesel Price,2026-11-23,2.165
+HUN,Diesel Price,2026-11-23,2.077
+IDN,Diesel Price,2026-11-23,1.395
+IRL,Diesel Price,2026-11-23,2.318
+ITA,Diesel Price,2026-11-23,2.407
+KEN,Diesel Price,2026-11-23,1.740
+KHM,Diesel Price,2026-11-23,1.202
+KWT,Diesel Price,2026-11-23,0.369
+LBR,Diesel Price,2026-11-23,1.631
+LKA,Diesel Price,2026-11-23,1.635
+LUX,Diesel Price,2026-11-23,2.017
+LVA,Diesel Price,2026-11-23,2.137
+MAR,Diesel Price,2026-11-23,1.657
+MEX,Diesel Price,2026-11-23,1.381
+MOZ,Diesel Price,2026-11-23,1.819
+MYS,Diesel Price,2026-11-23,1.147
+NAM,Diesel Price,2026-11-23,1.761
+NER,Diesel Price,2026-11-23,1.033
+NGA,Diesel Price,2026-11-23,1.166
+NIC,Diesel Price,2026-11-23,1.176
+NLD,Diesel Price,2026-11-23,2.494
+NOR,Diesel Price,2026-11-23,2.689
+NPL,Diesel Price,2026-11-23,1.348
+NZL,Diesel Price,2026-11-23,1.639
+OMN,Diesel Price,2026-11-23,0.671
+PER,Diesel Price,2026-11-23,1.973
+PHL,Diesel Price,2026-11-23,1.362
+POL,Diesel Price,2026-11-23,1.815
+PRT,Diesel Price,2026-11-23,2.233
+PRY,Diesel Price,2026-11-23,1.401
+QAT,Diesel Price,2026-11-23,0.562
+ROU,Diesel Price,2026-11-23,2.138
+RUS,Diesel Price,2026-11-23,0.989
+RWA,Diesel Price,2026-11-23,1.983
+SAU,Diesel Price,2026-11-23,0.477
+SGP,Diesel Price,2026-11-23,2.788
+SLV,Diesel Price,2026-11-23,1.284
+SVK,Diesel Price,2026-11-23,2.076
+SVN,Diesel Price,2026-11-23,1.906
+SWE,Diesel Price,2026-11-23,1.992
+THA,Diesel Price,2026-11-23,1.159
+TZA,Diesel Price,2026-11-23,1.546
+UGA,Diesel Price,2026-11-23,1.651
+UKR,Diesel Price,2026-11-23,2.191
+URY,Diesel Price,2026-11-23,1.550
+USA,Diesel Price,2026-11-23,1.504
+VNM,Diesel Price,2026-11-23,1.032
+ZWE,Diesel Price,2026-11-23,2.040
+AGO,Petrol/ Gasoline Price,2026-11-23,0.327
+ARE,Petrol/ Gasoline Price,2026-11-23,1.100
+ARG,Petrol/ Gasoline Price,2026-11-23,1.390
+AUS,Petrol/ Gasoline Price,2026-11-23,1.461
+AUT,Petrol/ Gasoline Price,2026-11-23,1.722
+BEL,Petrol/ Gasoline Price,2026-11-23,1.862
+BGD,Petrol/ Gasoline Price,2026-11-23,1.324
+BGR,Petrol/ Gasoline Price,2026-11-23,1.614
+BHR,Petrol/ Gasoline Price,2026-11-23,0.655
+BLR,Petrol/ Gasoline Price,2026-11-23,0.912
+BOL,Petrol/ Gasoline Price,2026-11-23,0.592
+BRA,Petrol/ Gasoline Price,2026-11-23,1.143
+CAN,Petrol/ Gasoline Price,2026-11-23,1.204
+CHE,Petrol/ Gasoline Price,2026-11-23,2.248
+CHL,Petrol/ Gasoline Price,2026-11-23,1.495
+CIV,Petrol/ Gasoline Price,2026-11-23,1.513
+CMR,Petrol/ Gasoline Price,2026-11-23,1.405
+COD,Petrol/ Gasoline Price,2026-11-23,1.162
+COL,Petrol/ Gasoline Price,2026-11-23,1.193
+CRI,Petrol/ Gasoline Price,2026-11-23,1.812
+CZE,Petrol/ Gasoline Price,2026-11-23,1.771
+DEU,Petrol/ Gasoline Price,2026-11-23,2.066
+DNK,Petrol/ Gasoline Price,2026-11-23,2.507
+ECU,Petrol/ Gasoline Price,2026-11-23,0.826
+EGY,Petrol/ Gasoline Price,2026-11-23,0.443
+ESP,Petrol/ Gasoline Price,2026-11-23,1.673
+EST,Petrol/ Gasoline Price,2026-11-23,1.875
+ETH,Petrol/ Gasoline Price,2026-11-23,1.021
+FIN,Petrol/ Gasoline Price,2026-11-23,2.417
+FRA,Petrol/ Gasoline Price,2026-11-23,2.140
+GBR,Petrol/ Gasoline Price,2026-11-23,2.124
+GHA,Petrol/ Gasoline Price,2026-11-23,1.649
+GRC,Petrol/ Gasoline Price,2026-11-23,2.109
+GTM,Petrol/ Gasoline Price,2026-11-23,1.078
+HND,Petrol/ Gasoline Price,2026-11-23,1.327
+HRV,Petrol/ Gasoline Price,2026-11-23,1.828
+HUN,Petrol/ Gasoline Price,2026-11-23,1.762
+IDN,Petrol/ Gasoline Price,2026-11-23,1.076
+IRL,Petrol/ Gasoline Price,2026-11-23,2.135
+ITA,Petrol/ Gasoline Price,2026-11-23,2.129
+KEN,Petrol/ Gasoline Price,2026-11-23,1.733
+KHM,Petrol/ Gasoline Price,2026-11-23,1.276
+KWT,Petrol/ Gasoline Price,2026-11-23,0.337
+LBR,Petrol/ Gasoline Price,2026-11-23,1.317
+LKA,Petrol/ Gasoline Price,2026-11-23,1.475
+LUX,Petrol/ Gasoline Price,2026-11-23,1.709
+LVA,Petrol/ Gasoline Price,2026-11-23,1.897
+MAR,Petrol/ Gasoline Price,2026-11-23,1.487
+MEX,Petrol/ Gasoline Price,2026-11-23,1.460
+MOZ,Petrol/ Gasoline Price,2026-11-23,1.466
+MYS,Petrol/ Gasoline Price,2026-11-23,0.904
+NAM,Petrol/ Gasoline Price,2026-11-23,1.631
+NER,Petrol/ Gasoline Price,2026-11-23,0.834
+NGA,Petrol/ Gasoline Price,2026-11-23,0.780
+NIC,Petrol/ Gasoline Price,2026-11-23,1.333
+NLD,Petrol/ Gasoline Price,2026-11-23,2.356
+NOR,Petrol/ Gasoline Price,2026-11-23,2.645
+NPL,Petrol/ Gasoline Price,2026-11-23,1.348
+NZL,Petrol/ Gasoline Price,2026-11-23,1.866
+OMN,Petrol/ Gasoline Price,2026-11-23,0.622
+PER,Petrol/ Gasoline Price,2026-11-23,1.781
+PHL,Petrol/ Gasoline Price,2026-11-23,0.996
+POL,Petrol/ Gasoline Price,2026-11-23,1.464
+PRT,Petrol/ Gasoline Price,2026-11-23,2.032
+PRY,Petrol/ Gasoline Price,2026-11-23,1.121
+QAT,Petrol/ Gasoline Price,2026-11-23,0.576
+ROU,Petrol/ Gasoline Price,2026-11-23,1.846
+RUS,Petrol/ Gasoline Price,2026-11-23,0.911
+RWA,Petrol/ Gasoline Price,2026-11-23,1.991
+SAU,Petrol/ Gasoline Price,2026-11-23,0.622
+SGP,Petrol/ Gasoline Price,2026-11-23,2.486
+SLV,Petrol/ Gasoline Price,2026-11-23,1.357
+SVK,Petrol/ Gasoline Price,2026-11-23,1.781
+SVN,Petrol/ Gasoline Price,2026-11-23,1.549
+SWE,Petrol/ Gasoline Price,2026-11-23,1.479
+THA,Petrol/ Gasoline Price,2026-11-23,1.409
+TZA,Petrol/ Gasoline Price,2026-11-23,1.529
+UGA,Petrol/ Gasoline Price,2026-11-23,1.594
+UKR,Petrol/ Gasoline Price,2026-11-23,1.847
+URY,Petrol/ Gasoline Price,2026-11-23,2.232
+USA,Petrol/ Gasoline Price,2026-11-23,1.048
+VNM,Petrol/ Gasoline Price,2026-11-23,0.787
+ZWE,Petrol/ Gasoline Price,2026-11-23,2.050

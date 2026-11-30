@@ -1,0 +1,32 @@
+name: Exchangerate-data-refresh
+
+on:
+  # Run automatically every 3 days
+  schedule:
+    - cron: "30 3 */3 * *"
+
+  # Allow manual runs from GitHub
+  workflow_dispatch: {}
+
+jobs:
+  fetch-and-load:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download the GitHub repository
+      - uses: actions/checkout@v4
+
+      # Set up Python
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Install required Python packages
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Run the macro data pipeline
+      - run: python fuel_price_fetch.py
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
