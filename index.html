@@ -1132,6 +1132,56 @@
   .gm-r2 { grid-template-columns: 1.3fr 1fr; }
   .gm-r3 { grid-template-columns: 1.15fr 1.1fr 1.35fr 0.6fr; }
   .gm-r4 { grid-template-columns: 1.5fr 1fr 1fr; }
+  /* Regional Overview: the Footprint map takes the wide column; row 3 has no map card */
+  .gm-r2m { grid-template-columns: 1fr 1.35fr; }
+  .gm-r2m .gm-mom { flex-direction: column; } .gm-r2m .gm-momside { width: auto; flex-direction: row; border-left: 0; padding-left: 0; justify-content: space-around; }
+  .gm-r3b { grid-template-columns: 1.2fr 1.4fr 0.6fr; }
+  .gm-bigmap .gm-foot { padding: 20px 22px 8px; gap: 12px; }
+  .gm-bigmap .gm-mleg { font-size: 12.5px; }
+
+  /* Regional Overview: gradient map, tooltip, Top 3 Countries cards */
+  .gm { --gm-hi: #1d4ed8; --gm-lo: #d4e2fb; }
+  html[data-theme="dark"] .gm { --gm-hi: #7ea6ff; --gm-lo: #24365f; }
+  .gm-rmap { max-height: 380px; }
+  .gm-rmap .gm-md { transition: r .12s; } .gm-rmap .gm-md[data-iso]:hover { stroke: var(--text); stroke-width: .9; }
+  .gm-glegend { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; color: var(--text2); flex-wrap: wrap; }
+  .gm-glegend b { color: var(--text); font-size: 12px; }
+  .gm-glegend .gm-grad { width: 170px; height: 10px; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--gm-hi) 18%, var(--gm-lo)), var(--gm-hi)); }
+  .gm-glegend .gm-gr { font-size: 11.5px; font-weight: 600; color: var(--text); }
+  .gm-tip { position: fixed; z-index: 9999; pointer-events: none; display: none; min-width: 190px; max-width: 260px; background: var(--bg2); color: var(--text); border: 1px solid var(--border2); border-radius: 12px; padding: 10px 12px; box-shadow: 0 10px 30px rgba(15,23,42,.22); font-size: 12.5px; }
+  .gm-tip .tn { font-family: var(--font-head); font-weight: 700; font-size: 14px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .gm-tip .tr { display: flex; justify-content: space-between; gap: 14px; padding: 2px 0; color: var(--text2); } .gm-tip .tr b { color: var(--text); }
+  .gm-tip .up { color: var(--green); } .gm-tip .dn { color: var(--red); }
+  .gm-r4m { grid-template-columns: 1fr 1fr 1fr; }
+  .gm-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; } .gm-stack > .gm-card { flex: 0 0 auto; } .gm-stack > .gm-card:last-child { flex: 1 1 auto; }   /* Top 5 Brands and Top 3 EV Brands share one column */
+  .gm-kreg .gm-kpi:nth-child(5) { order: 4; } .gm-kreg .gm-kpi:nth-child(4) { order: 5; }   /* Regional page: Market Leader before Markets Covered */
+  .gm-dl { font-size: 10px; font-weight: 700; fill: #1F4FB5; } .gm-dl.ev { fill: #0f8f78; }   /* data labels on the Sales Momentum chart */
+  html[data-theme="dark"] .gm-dl { fill: #8fb0ff; } html[data-theme="dark"] .gm-dl.ev { fill: #4fd6b8; }
+  /* Treemap labels: each tile is its own size container, so name and share scale down to fit even the smallest market */
+  .gm-tile { container-type: size; padding: clamp(2px, 4cqmin, 12px); text-shadow: 0 1px 2px rgba(0,0,0,.32); }
+  .gm-tile { overflow: hidden; }
+.gm-tile .gm-tn { font-size: clamp(6px, min(13cqw, 27cqh, calc(130cqw / var(--nl, 8))), 15px); line-height: 1.12; }   /* --nl = longest word, so a name never breaks mid-word */
+  .gm-tile .gm-tp { font-size: clamp(6px, min(10cqw, 25cqh), 17px); margin-top: clamp(0px, 2cqh, 3px); line-height: 1.1; }
+  .t3 { display: flex; flex-direction: column; gap: 12px; padding: 14px; flex: 1; }
+  .t3-row { position: relative; border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px 12px; background: var(--bg2); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; }
+  .t3-sil { position: absolute; right: 12px; top: 8px; width: 62px; height: 62px; opacity: .5; pointer-events: none; }
+  .t3-sil svg { width: 100%; height: 100%; display: block; } .t3-sil circle { fill: #b9d0f7; } html[data-theme="dark"] .t3-sil circle { fill: #2f4a82; }
+  .t3-top { display: flex; align-items: center; gap: 12px; position: relative; padding-right: 66px; }
+  .t3-medal { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 800; font-size: 19px; color: #3b3320; flex: none; background: #E4E9F4; }
+  .t3-medal.r1 { background: #FFD25A; } .t3-medal.r2 { background: #D5DBEC; color: #3b4766; } .t3-medal.r3 { background: #F4BC8B; color: #5a3a1c; }
+  .t3-flag { flex: none; line-height: 0; } .t3-flag img { width: 58px; height: 40px; object-fit: cover; border-radius: 6px; box-shadow: 0 1px 4px rgba(15,23,42,.18); }
+  .t3-name { font-family: var(--font-head); font-weight: 700; font-size: 20px; color: var(--text); letter-spacing: -.2px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .t3-mid { display: flex; align-items: stretch; position: relative; }
+  .t3-k { flex: 1; } .t3-k + .t3-k { border-left: 1px solid var(--border); padding-left: 18px; }
+  .t3-v { font-family: var(--font-head); font-weight: 800; font-size: 28px; line-height: 1.05; color: var(--text); letter-spacing: -.5px; white-space: nowrap; }
+  .t3-v.up { color: var(--green); } .t3-v.dn { color: var(--red); } .t3-v .gm-up, .t3-v .gm-dn { font-size: 15px; margin-right: 2px; }
+  .t3-l { font-size: 13px; color: var(--text3); margin-top: 3px; font-weight: 500; }
+  .t3-bar { display: flex; align-items: center; gap: 12px; }
+  .t3-bar span { flex: 1; height: 11px; border-radius: 999px; background: var(--bg3); overflow: hidden; } .t3-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2F6BF0, #4C8BFF); }
+  .t3-bar b { font-family: var(--font-head); font-size: 17px; color: var(--accent); min-width: 54px; text-align: right; }
+  @container (max-width: 1100px) { .gm-r4m { grid-template-columns: 1fr 1fr; } .gm-r4m > :last-child { grid-column: span 2; } }
+  @container (max-width: 900px) { .gm-r4m { grid-template-columns: 1fr; } .gm-r4m > :last-child { grid-column: auto; } }
+  .gm-reset { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; } .gm-reset i, .gm-reset svg { width: 14px; height: 14px; }
   .gm-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-sm); overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
   .gm-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: linear-gradient(90deg, #12214a, #1a3170); color: #fff; padding: 10px 16px; font-family: var(--font-head); font-size: 14.5px; font-weight: 700; white-space: nowrap; }
   .gm-hi { width: 17px; height: 17px; color: #f5c451; margin-right: 8px; vertical-align: -3px; }
@@ -1235,7 +1285,6 @@
   .gm-tile { border-radius: 8px; border-width: 3px; background-image: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,0) 55%); transition: filter .2s; }
   .gm-tile:hover { filter: brightness(1.07); }
   .gm-tn { font-weight: 600; letter-spacing: .1px; } .gm-tp { font-family: var(--font-head); font-weight: 600; font-size: 17px; }
-  .gm-tile.sm .gm-tp { font-size: 12px; }
   .gm-chip { border: 1px solid var(--border); background: var(--bg3); font-weight: 600; box-shadow: var(--shadow-sm); }
   .gm-evcard { background: radial-gradient(90% 60% at 50% 0%, rgba(32,185,154,.14), rgba(32,185,154,0) 70%), var(--bg2); }
   .gm-evv { font-size: 40px; background: linear-gradient(135deg, #20B99A, #3D83F6); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
@@ -1256,8 +1305,11 @@
   html[data-theme="dark"] .gm-rk.r1, html[data-theme="dark"] .gm-rk.r2, html[data-theme="dark"] .gm-rk.r3 { color: #1b2233; }
   html[data-theme="dark"] .gm-evv { background: linear-gradient(135deg, #35d3b3, #6f9bff); -webkit-background-clip: text; background-clip: text; }
   .gm { container-type: inline-size; }
-  .gm-tile.sm { padding: 6px 8px; } .gm-tile.sm .gm-tn { font-size: 11.5px; } .gm-tile.sm .gm-tp { font-size: 12px; }
+
   @container (max-width: 1320px) { .gm-r3 { grid-template-columns: 1.2fr 1fr; } .gm-kpis { grid-template-columns: repeat(4, 1fr); } .gm-kpi-wide { grid-column: span 4; } .gm-r4 { grid-template-columns: 1fr 1fr; } .gm-r4 > :first-child { grid-column: span 2; } }
+  @container (max-width: 1000px) { .gm-r3b { grid-template-columns: 1fr 1fr; } .gm-r3b > :last-child { grid-column: span 2; } }
+  @container (max-width: 1100px) { .gm-r2m { grid-template-columns: 1fr; } }
+  @container (max-width: 900px) { .gm-r3b { grid-template-columns: 1fr; } .gm-r3b > :last-child { grid-column: auto; } }
   @container (max-width: 900px) { .gm-r2, .gm-r3, .gm-r4 { grid-template-columns: 1fr; } .gm-r4 > :first-child { grid-column: auto; } .gm-kpis { grid-template-columns: 1fr 1fr; } .gm-kpi-wide { grid-column: span 2; } .gm-note { margin-left: 0; } }
   @container (max-width: 600px) { .gm-mom { flex-direction: column; } .gm-momside { width: auto; flex-direction: row; border-left: 0; padding-left: 0; } .gm-h1 { font-size: 24px; } .gm-opp { flex-direction: column; } .gm-oleg { width: auto; flex-direction: row; flex-wrap: wrap; } .gm-kpis { grid-template-columns: 1fr; } .gm-kpi-wide { grid-column: auto; } }
   /* ===== DARK MODE (toggle in the top bar; choice is remembered in this browser) ===== */
@@ -1909,10 +1961,202 @@ const GM_MODELS = [['Honda', 'Vario 125', 'scooter', 0.80, 6.1], ['Honda', 'Beat
   ['Honda', 'ADV 160', 'scooter', 0.20, 8.4], ['Yamaha', 'Fino', 'scooter', 0.18, 2.2], ['Bajaj', 'Platina', 'moto', 0.19, 3.9], ['Kawasaki', 'Ninja 250', 'moto', 0.15, 1.7]];
 // Sample data covers 24 months (index 0 = Jan 2024 ... 23 = Dec 2025). from / to are month indexes chosen in the Time Period selector.
 const GM = { period: 'monthly', region: 'all', type: 'all', from: 12, to: 23 };
+// Sidebar region of every market (the same 8 regions as the left menu), taken from the country directory
+const GM_SREG = {}; countryDirectory.forEach(function(c) { GM_SREG[c.country] = c.region; });
+let GM_VIEW = 'global', GM_REGION_SEL = null;
+// ===== Regional Overview filters: the same Analysis Type / Time Period rules as the Country Overview =====
+// Rules copied from the Country Overview: Quarterly and Annual offer completed periods only, Last 6 Months always ends at the
+// latest month with data, and the comparison is YoY (Monthly, Annual), previous quarter (Quarterly) or previous 6 months.
+const GMR = { type: 'monthly', year: 2025, month: 12, quarter: 4, vehicle: 'all', touched: false };   // touched = the user has picked a period, so keep it
+let GMR_BASE = 2024, GMR_N = 24, GMR_SET = null, GMR_SRC = 'sample';   // sample months: index 0 = Jan 2024 ... 23 = Dec 2025. Live: read the available months from the database instead.
+const GM_VT_LABEL = { moto: 'Motorcycle', scooter: 'Scooter' };
+const GM_CMP = { monthly: { w: 'YoY', lbl: 'YoY Growth', ly: 'LY', prior: 'Prior year' }, quarterly: { w: 'QoQ', lbl: 'QoQ Growth', ly: 'prev quarter', prior: 'Prior quarter' },
+  '6months': { w: 'vs prev 6M', lbl: 'Growth vs prev 6M', ly: 'prev 6M', prior: 'Prior 6M' }, annual: { w: 'YoY', lbl: 'YoY Growth', ly: 'LY', prior: 'Prior year' } };
+function gmrIdx(y, m) { return (y - GMR_BASE) * 12 + m - 1; }
+function gmrHas(y, m) { const i = gmrIdx(y, m); return GMR_SET ? GMR_SET.has(i) : (i >= 0 && i < GMR_N); }
+function gmrYears() { const o = []; for (let i = GMR_N - 1; i >= 0; i--) { const y = GMR_BASE + Math.floor(i / 12); if (o.indexOf(y) < 0) o.push(y); } return o; }   // newest first
+function gmrMonths(y) { const o = []; for (let m = 1; m <= 12; m++) if (gmrHas(y, m)) o.push(m); return o; }
+function gmrQuarterDone(y, q) { for (let k = 0; k < 3; k++) if (!gmrHas(y, (q - 1) * 3 + 1 + k)) return false; return true; }
+function gmrDoneQuarters(y) { return [1, 2, 3, 4].filter(function(q) { return gmrQuarterDone(y, q); }); }
+function gmrDoneQuarterYears() { return gmrYears().filter(function(y) { return gmrDoneQuarters(y).length > 0; }); }
+function gmrYearDone(y) { for (let m = 1; m <= 12; m++) if (!gmrHas(y, m)) return false; return true; }
+function gmrDoneYears() { return gmrYears().filter(gmrYearDone); }
+function gmrLatest() { const i = GMR_N - 1; return { year: GMR_BASE + Math.floor(i / 12), month: i % 12 + 1 }; }
+function gmrSnap() {
+  if (GMR.type === 'quarterly') {
+    const ys = gmrDoneQuarterYears(); if (!ys.length) return false;
+    if (ys.indexOf(GMR.year) < 0) { GMR.year = ys[0]; const qs = gmrDoneQuarters(GMR.year); GMR.quarter = qs[qs.length - 1]; }
+    else { const qs = gmrDoneQuarters(GMR.year); if (qs.indexOf(GMR.quarter) < 0) GMR.quarter = qs[qs.length - 1]; }
+  } else if (GMR.type === 'annual') {
+    const ys = gmrDoneYears(); if (!ys.length) return false;
+    if (ys.indexOf(GMR.year) < 0) GMR.year = ys[0];
+  }
+  return true;
+}
+function gmrEnsure() {
+  const l = gmrLatest();
+  if (gmrYears().indexOf(GMR.year) < 0) GMR.year = l.year;
+  const ms = gmrMonths(GMR.year);
+  if (ms.length && ms.indexOf(GMR.month) < 0) GMR.month = ms[ms.length - 1];
+  GMR.quarter = GMR.quarter || Math.ceil(GMR.month / 3);
+  gmrSnap();
+}
+function gmrSetType(v) { GMR.touched = true; GMR.type = v; if (v === 'quarterly' || v === 'annual') { if (!gmrSnap()) GMR.type = 'monthly'; } else gmrEnsure(); renderRegionMarket(); }
+function gmrSetYear(v) { GMR.touched = true; GMR.year = parseInt(v, 10); gmrEnsure(); renderRegionMarket(); }
+function gmrSetMonth(v) { GMR.touched = true; GMR.month = parseInt(v, 10); renderRegionMarket(); }
+function gmrSetQuarter(v) { GMR.touched = true; GMR.quarter = parseInt(v, 10); renderRegionMarket(); }
+function gmrSetVehicle(v) { GMR.vehicle = v; renderRegionMarket(); }
+function gmrReset() { const l = gmrLatest(); GMR.touched = false; GMR.type = 'monthly'; GMR.year = l.year; GMR.month = l.month; GMR.quarter = Math.ceil(l.month / 3); GMR.vehicle = 'all'; renderRegionMarket(); }
+// The months the chosen Analysis Type covers, and how far back the comparison period sits (in months)
+function gmrFrame() {
+  let a, b, sh = 12;
+  if (GMR.type === 'quarterly') { a = gmrIdx(GMR.year, (GMR.quarter - 1) * 3 + 1); b = a + 2; sh = 3; }
+  else if (GMR.type === '6months') { b = GMR_N - 1; a = b - 5; sh = 6; }
+  else if (GMR.type === 'annual') { a = gmrIdx(GMR.year, 1); b = a + 11; }
+  else { a = b = gmrIdx(GMR.year, GMR.month); }
+  return { a: a, b: b, sh: sh, t: GMR.type };
+}
+// Vehicle types that really exist in the data of the selected region (live: SELECT DISTINCT category ... WHERE region = ...)
+function gmVehicleOptions(region) {
+  if (GMR_SRC === 'live') return GMR_CATS[region] || [];
+  const ms = GM_MARKETS.filter(function(m) { return region === 'all' || GM_SREG[m[0]] === region; }), o = [];
+  if (ms.some(function(m) { return m[7] > 0; })) o.push('moto');
+  if (ms.some(function(m) { return m[7] < 100; })) o.push('scooter');
+  return o;
+}
+// ===== Regional Overview: LIVE data (Supabase) =====
+// Needs these in the database (SQL is in regional_live.sql):  view v_region_country_month,  functions region_top_brands / region_top_models.
+// One download per region (country x month x category rows, cached); brands and models come back already summed for the chosen months.
+const GM_ISO = {}; GM_MARKETS.forEach(function(m) { GM_ISO[m[0]] = m[2]; });
+let GMR_ROWS = {}, GMR_CATS = {}, GMR_TOP = { brands: [], models: [], evBrands: null }, GMR_TOK = 0;
+function gmrLabel(i) { return GM_MON[((i % 12) + 12) % 12] + ' ' + (GMR_BASE + Math.floor(i / 12)); }
+async function gmrRpc(fn, body) {
+  const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const out = await res.json();
+  if (!res.ok || !Array.isArray(out)) throw new Error('request failed');   // details are deliberately not shown or logged
+  return out;
+}
+async function gmrLoadLive(region) {
+  await loadCountryWbCodes();
+  if (!countryWbCodeLoaded) throw new Error('request failed');
+  if (!GMR_ROWS[region]) {
+    GMR_ROWS[region] = await fetchAllRows(SUPABASE_URL + '/rest/v1/v_region_country_month?region=eq.' + encodeURIComponent(region) + '&select=wb_code,sales_month,category,units,ev_units', 'sales_month,wb_code,category');
+  }
+  const rows = GMR_ROWS[region];
+  if (!rows.length) throw new Error('no rows for region ' + region);
+  // which months exist (drives the Year / Month / Quarter lists) and which vehicle categories exist
+  let minY = 9999, cats = {};
+  rows.forEach(function(r) { minY = Math.min(minY, +String(r.sales_month).slice(0, 4)); if (r.category) cats[r.category] = 1; });
+  GMR_BASE = minY; GMR_SET = new Set(); let maxI = 0;
+  rows.forEach(function(r) { const i = gmrIdx(+String(r.sales_month).slice(0, 4), +String(r.sales_month).slice(5, 7)); GMR_SET.add(i); if (i > maxI) maxI = i; });
+  GMR_N = maxI + 1; GMR_CATS[region] = Object.keys(cats).sort();
+  if (!GMR.touched) { const l = gmrLatest(); GMR.year = l.year; GMR.month = l.month; GMR.quarter = Math.ceil(l.month / 3); }   // newest month with data
+  GM.region = region; gmrEnsure();
+  if (GMR.vehicle !== 'all' && GMR_CATS[region].indexOf(GMR.vehicle) < 0) GMR.vehicle = 'all';
+  // brands and models for the chosen months (summed in the database), with the comparison months alongside
+  const fr = gmrFrame(), ms = function(i) { return monthDateStr({ year: GMR_BASE + Math.floor(i / 12), month: i % 12 + 1 }); };
+  const body = { p_region: region, p_from: ms(fr.a), p_to: ms(fr.b), p_prior_from: ms(fr.a - fr.sh), p_prior_to: ms(fr.b - fr.sh), p_category: GMR.vehicle === 'all' ? null : GMR.vehicle };
+  // the EV-brand call is allowed to fail on its own (e.g. its SQL function is not created yet) without taking the rest of the page down
+  const evCall = gmrRpc('region_top_ev_brands', Object.assign({ p_limit: 3 }, body)).catch(function() { return null; });
+  const out = await Promise.all([gmrRpc('region_top_brands', Object.assign({ p_limit: 5 }, body)), gmrRpc('region_top_models', Object.assign({ p_limit: 10 }, body)), evCall]);
+  const yoyOf = function(u, p) { return p > 0 ? (u / p - 1) * 100 : null; };
+  GMR_TOP = {
+    brands: out[0].map(function(r) { return { b: r.brand_name, u: r.units / 1e6, yoy: yoyOf(r.units, r.prior_units) }; }),
+    evBrands: out[2] ? out[2].map(function(r) { return { b: r.brand_name, u: r.units / 1e6, yoy: yoyOf(r.units, r.prior_units) }; }) : null,
+    models: out[1].map(function(r) { const nm = String(r.model_name); return { b: nm.toLowerCase().indexOf(String(r.brand_name).toLowerCase()) === 0 ? nm : r.brand_name + ' ' + nm, u: r.units / 1e6, yoy: yoyOf(r.units, r.prior_units) }; })
+  };
+}
+// Same result object as the placeholder engine, built from the real rows
+function gmrLiveCompute(fr) {
+  const a = fr.a, b = fr.b, sh = fr.sh, nM = b - a + 1, rows = GMR_ROWS[GM.region] || [], cat = GMR.vehicle;
+  const nameOf = {}; Object.keys(COUNTRY_WB_CODE).forEach(function(n) { nameOf[COUNTRY_WB_CODE[n]] = n; });
+  const byC = {}, mon = {};
+  rows.forEach(function(r) {
+    if (cat !== 'all' && r.category !== cat) return;
+    const i = gmrIdx(+String(r.sales_month).slice(0, 4), +String(r.sales_month).slice(5, 7)), u = r.units / 1000, e = r.ev_units / 1000;
+    const c = byC[r.wb_code] || (byC[r.wb_code] = { cur: 0, prev: 0, ecur: 0, eprev: 0 });
+    if (i >= a && i <= b) { c.cur += u; c.ecur += e; }
+    if (i >= a - sh && i <= b - sh) { c.prev += u; c.eprev += e; }
+    const m = mon[i] || (mon[i] = [0, 0]); m[0] += u; m[1] += e;
+  });
+  const mk = Object.keys(byC).map(function(wb) {
+    const c = byC[wb], n = nameOf[wb] || wb;
+    return { name: n, region: GM.region, iso: GM_ISO[n] || null, u25: c.cur, u24: c.prev, yoy: c.prev ? (c.cur / c.prev - 1) * 100 : 0, ev25: c.cur ? c.ecur / c.cur * 100 : 0, ev24: c.prev ? c.eprev / c.prev * 100 : 0, evU25: c.ecur, evU24: c.eprev };
+  }).filter(function(m) { return m.u25 > 0; });
+  const sum = function(arr, f) { return arr.reduce(function(s, x) { return s + f(x); }, 0); };
+  const T25 = sum(mk, function(m) { return m.u25; }), T24 = sum(Object.keys(byC), function(k) { return byC[k].prev; });
+  const E25 = sum(mk, function(m) { return m.evU25; }), E24 = sum(Object.keys(byC), function(k) { return byC[k].eprev; });
+  const byU = mk.slice().sort(function(x, y) { return y.u25 - x.u25; }), r24 = {};
+  mk.slice().sort(function(x, y) { return y.u24 - x.u24; }).forEach(function(m, i) { r24[m.name] = i + 1; });
+  const grp = function(lo, hi) { let t = 0, e = 0; for (let i = lo; i <= hi; i++) { const m = mon[i] || [0, 0]; t += m[0]; e += m[1]; } return [t, e]; };
+  const labels = [], tot = [], ev = [];
+  if (fr.t === 'quarterly') { for (let k = 3; k >= 0; k--) { const q = Math.floor(b / 3) - k; if (q < 0) continue; const g = grp(q * 3, q * 3 + 2); labels.push('Q' + (q % 4 + 1) + ' ' + (GMR_BASE + Math.floor(q / 4))); tot.push(g[0]); ev.push(g[1]); } }
+  else if (fr.t === 'annual') { gmrDoneYears().slice().reverse().filter(function(y) { return y <= GMR.year; }).slice(-5).forEach(function(y) { const g = grp(gmrIdx(y, 1), gmrIdx(y, 12)); labels.push(String(y)); tot.push(g[0]); ev.push(g[1]); }); }
+  else { for (let i = (fr.t === 'monthly' ? Math.max(0, b - 11) : a); i <= b; i++) { const g = grp(i, i); labels.push(gmrLabel(i)); tot.push(g[0]); ev.push(g[1]); } }
+  const groups = byU.map(function(m, i) { return { name: m.name, color: gmCol(i), u: m.u25, ev25: m.evU25, ev24: m.evU24, u24: m.u24, s25: m.u25 ? m.evU25 / m.u25 * 100 : 0, s24: m.u24 ? m.evU24 / m.u24 * 100 : 0 }; });
+  return { a: a, b: b, nM: nM, rangeLabel: a === b ? gmrLabel(a) : gmrLabel(a) + ' – ' + gmrLabel(b), mk: mk, byU: byU, r24: r24, T25: T25, T24: T24, E25: E25, E24: E24, labels: labels, tot: tot, ev: ev, groups: groups, brands: GMR_TOP.brands, models: GMR_TOP.models, evBrands: GMR_TOP.evBrands };
+}
+function renderRegionMarket() {
+  if (!SUPABASE_URL) { GMR_SRC = 'sample'; gmRenderPage('region-overview-content'); return; }   // no database configured: placeholder figures
+  const tok = ++GMR_TOK, region = GM_REGION_SEL, host = document.getElementById('region-overview-content');
+  if (host) { if (!host.firstChild) host.innerHTML = '<div class="loading">Loading ' + region + ' data…</div>'; else host.style.opacity = '.55'; }
+  gmrLoadLive(region).then(function() { GMR_SRC = 'live'; }).catch(function(e) {
+    console.warn('Regional Overview: live data unavailable, showing placeholder figures');
+    GMR_SRC = 'failed'; GMR_BASE = 2024; GMR_N = 24; GMR_SET = null;
+  }).then(function() { if (tok !== GMR_TOK) return; if (host) host.style.opacity = ''; gmRenderPage('region-overview-content'); });
+}
+function gmrFilterPaneHtml() {
+  const t = GMR.type, types = [['monthly', 'Monthly'], ['quarterly', 'Quarterly'], ['6months', 'Last 6 Months'], ['annual', 'Annual']];
+  const pills = types.map(function(x) {
+    const none = (x[0] === 'quarterly' && !gmrDoneQuarterYears().length) || (x[0] === 'annual' && !gmrDoneYears().length);
+    return '<button class="gm-pill' + (t === x[0] ? ' on' : '') + '"' + (none ? ' disabled style="opacity:.45;cursor:not-allowed"' : '') + ' onclick="gmrSetType(\'' + x[0] + '\')">' + x[1] + '</button>';
+  }).join('');
+  const vt = gmVehicleOptions(GM.region);
+  const vp = function(v, label) { return '<button class="gm-pill' + (GMR.vehicle === v ? ' on' : '') + '" data-v="' + newsEsc(v) + '" onclick="gmrSetVehicle(this.dataset.v)">' + label + '</button>'; };
+  const vpills = vp('all', 'All 2W') + vt.map(function(v) { return vp(v, newsEsc(GM_VT_LABEL[v] || v)); }).join('');
+  const years = t === 'quarterly' ? gmrDoneQuarterYears() : (t === 'annual' ? gmrDoneYears() : gmrYears());
+  const sel = function(label, onch, opts) { return '<label class="gm-sl">' + label + '<select class="gm-sel" onchange="' + onch + '">' + opts + '</select></label>'; };
+  const yearSel = sel('Year', 'gmrSetYear(this.value)', years.map(function(y) { return '<option value="' + y + '"' + (GMR.year === y ? ' selected' : '') + '>' + y + '</option>'; }).join(''));
+  let per;
+  if (t === '6months') { const f = gmrFrame(); per = '<span class="gm-note" style="margin-left:0">' + gmrLabel(f.a) + ' – ' + gmrLabel(f.b) + '</span>'; }
+  else if (t === 'annual') per = yearSel;
+  else if (t === 'quarterly') per = yearSel + sel('Quarter', 'gmrSetQuarter(this.value)', gmrDoneQuarters(GMR.year).map(function(q) { return '<option value="' + q + '"' + (GMR.quarter === q ? ' selected' : '') + '>Q' + q + '</option>'; }).join(''));
+  else per = yearSel + sel('Month', 'gmrSetMonth(this.value)', gmrMonths(GMR.year).map(function(m) { return '<option value="' + m + '"' + (GMR.month === m ? ' selected' : '') + '>' + GM_MON[m - 1] + '</option>'; }).join(''));
+  const hint = { monthly: 'Compared with the same month last year', quarterly: 'Compared with the previous quarter', '6months': 'Latest six months, compared with the previous six months', annual: 'Completed years, compared with the previous year' }[t];
+  return '<div class="gm-ctrl"><div class="gm-crow">'
+    + '<div class="gm-fg"><span class="gm-fl"><i data-lucide="sliders-horizontal"></i>Analysis Period</span>' + pills + '</div><span class="gm-fsep"></span>'
+    + '<div class="gm-fg"><span class="gm-fl"><i data-lucide="bike"></i>Vehicle Type</span>' + vpills + '</div>'
+    + '<button class="gm-cb gm-reset" onclick="gmrReset()"><i data-lucide="rotate-ccw"></i>Reset Filters</button></div>'
+    + '<div class="gm-crow gm-trow"><div class="gm-fg"><span class="gm-fl"><i data-lucide="calendar-range"></i>Time Period</span>' + per + '</div><span class="gm-note">' + hint + '</span></div></div>';
+}
+   // which page is showing, and which region the Regional Overview is scoped to
+// SAMPLE ONLY: how strong each brand / model is in each sidebar region compared with its global average (1 = average).
+// Replace with real brand-by-country and model-by-country sales when the database is connected.
+const GM_BRAND_FIT = {
+  'Honda': { 'LATAM': 1.5, 'ASEAN': 2.2, 'Other Asia': 1.2, 'Europe': 1.0, 'Middle East': 1.4, 'Africa I': 1.2, 'Africa II': 1.2, 'North America': 2.0 },
+  'Yamaha': { 'LATAM': 1.1, 'ASEAN': 1.7, 'Other Asia': 1.0, 'Europe': 0.9, 'Middle East': 1.3, 'Africa I': 1.0, 'Africa II': 1.0, 'North America': 1.4 },
+  'Suzuki': { 'LATAM': 0.8, 'ASEAN': 0.8, 'Other Asia': 1.1, 'Europe': 0.7, 'Middle East': 1.4, 'Africa I': 1.0, 'Africa II': 1.0, 'North America': 1.2 },
+  'Bajaj': { 'LATAM': 1.6, 'ASEAN': 0.2, 'Other Asia': 2.0, 'Europe': 0.3, 'Middle East': 1.6, 'Africa I': 2.4, 'Africa II': 2.4, 'North America': 0.05 },
+  'TVS': { 'LATAM': 1.1, 'ASEAN': 0.4, 'Other Asia': 1.8, 'Europe': 0.3, 'Middle East': 1.0, 'Africa I': 1.6, 'Africa II': 1.6, 'North America': 0.05 },
+  'Hero': { 'LATAM': 1.0, 'ASEAN': 0.1, 'Other Asia': 2.2, 'Europe': 0.1, 'Middle East': 0.6, 'Africa I': 1.2, 'Africa II': 1.2, 'North America': 0.02 },
+  'Kawasaki': { 'LATAM': 0.7, 'ASEAN': 0.6, 'Other Asia': 1.0, 'Europe': 1.4, 'Middle East': 0.8, 'Africa I': 0.3, 'Africa II': 0.3, 'North America': 2.2 },
+  'Royal Enfield': { 'LATAM': 0.5, 'ASEAN': 0.2, 'Other Asia': 1.6, 'Europe': 1.6, 'Middle East': 1.0, 'Africa I': 0.3, 'Africa II': 0.3, 'North America': 1.0 },
+  'Piaggio': { 'LATAM': 0.3, 'ASEAN': 0.5, 'Other Asia': 0.4, 'Europe': 3.0, 'Middle East': 0.5, 'Africa I': 0.2, 'Africa II': 0.2, 'North America': 1.0 },
+  'BMW': { 'LATAM': 0.8, 'ASEAN': 0.3, 'Other Asia': 0.7, 'Europe': 3.0, 'Middle East': 0.6, 'Africa I': 0.2, 'Africa II': 0.2, 'North America': 2.5 },
+  'Kymco': { 'LATAM': 0.4, 'ASEAN': 1.2, 'Other Asia': 0.8, 'Europe': 1.3, 'Middle East': 0.5, 'Africa I': 0.3, 'Africa II': 0.3, 'North America': 0.3 }
+};
+const GM_MODEL_FIT = {
+  'Honda Vario 125': { 'ASEAN': 3.0 }, 'Honda Beat': { 'ASEAN': 3.0 }, 'Honda Scoopy': { 'ASEAN': 3.0 }, 'Honda PCX 160': { 'ASEAN': 2.5, 'Europe': 1.5 }, 'Honda ADV 160': { 'ASEAN': 2.5, 'LATAM': 1.5 },
+  'Yamaha NMAX 155': { 'ASEAN': 2.8, 'Europe': 1.5 }, 'Yamaha Aerox 155': { 'ASEAN': 2.8 }, 'Yamaha Fino': { 'ASEAN': 3.0 }, 'Suzuki Access 125': { 'Other Asia': 2.2, 'Middle East': 1.5 },
+  'Vespa Primavera': { 'Europe': 3.0, 'North America': 1.2 }, 'Honda CG 160': { 'LATAM': 3.0, 'Africa I': 1.4, 'Africa II': 1.4 }, 'Honda Wave 110': { 'ASEAN': 2.8, 'Other Asia': 1.5 },
+  'Yamaha FZ-S FI': { 'LATAM': 1.6, 'Other Asia': 1.8, 'Africa I': 1.5 }, 'Bajaj Pulsar': { 'LATAM': 1.8, 'Other Asia': 2.5, 'Africa I': 2.2, 'Africa II': 2.2, 'Middle East': 1.5 },
+  'TVS Apache RTR 160': { 'Other Asia': 2.4, 'LATAM': 1.3, 'Africa I': 1.5 }, 'Hero Splendor': { 'Other Asia': 3.0, 'Africa I': 1.3, 'Africa II': 1.3 }, 'Suzuki Gixxer': { 'Other Asia': 2.2, 'LATAM': 1.2 },
+  'Royal Enfield Classic 350': { 'Europe': 2.0, 'Other Asia': 2.0, 'North America': 1.2 }, 'Bajaj Platina': { 'Other Asia': 2.6, 'Africa I': 2.4, 'Africa II': 2.4, 'LATAM': 1.4 }, 'Kawasaki Ninja 250': { 'North America': 2.5, 'Europe': 1.6, 'Other Asia': 1.5 }
+};
 function gmMonthLabel(i) { return GM_MON[((i % 12) + 12) % 12] + ' ' + (2024 + Math.floor(i / 12)); }
-function gmFrom(v) { GM.from = +v; if (GM.to < GM.from) GM.to = GM.from; renderGlobalMarket(); }
-function gmTo(v) { GM.to = +v; if (GM.from > GM.to) GM.from = GM.to; renderGlobalMarket(); }
-function gmPreset(a, b) { GM.from = a; GM.to = b; renderGlobalMarket(); }
+function gmFrom(v) { GM.from = +v; if (GM.to < GM.from) GM.to = GM.from; gmRerender(); }
+function gmTo(v) { GM.to = +v; if (GM.from > GM.to) GM.from = GM.to; gmRerender(); }
+function gmPreset(a, b) { GM.from = a; GM.to = b; gmRerender(); }
 // The months actually shown: Last 6 Months ends at the chosen "To" month, Quarterly / Annual widen the choice to whole quarters / years
 function gmWindow() {
   let a = GM.from, b = GM.to;
@@ -1922,27 +2166,32 @@ function gmWindow() {
   return [a, b];
 }
 
-function gmSet(k, v) { GM[k] = v; renderGlobalMarket(); }
-const gmFmtM = function(k) { return (k / 1000).toFixed(k >= 9950 ? 1 : (k >= 100 ? 2 : 3)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') + 'M'; };
-const gmM1 = function(k) { return (k / 1000).toFixed(1) + 'M'; };
+function gmSet(k, v) { GM[k] = v; gmRerender(); }
+const gmFmtM = function(k) { if (k > 0 && k < 950) return Math.round(k) + 'K'; return (k / 1000).toFixed(k >= 9950 ? 1 : (k >= 100 ? 2 : 3)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') + 'M'; };
+const GM_PAL = ['#2F6BF0', '#20B99A', '#7857F5', '#F5A623', '#E5484D', '#0891b2', '#d1327f', '#6b7a99'];
+const gmCol = function(i) { return i < GM_PAL.length ? GM_PAL[i] : 'hsl(' + ((i * 47 + 20) % 360) + ' 52% 40%)'; };   // enough distinct colours for every market
+const gmM1 = function(k) { return k > 0 && k < 950 ? Math.round(k) + 'K' : (k / 1000).toFixed(1) + 'M'; };   // small monthly / vehicle-type figures show in thousands
 const gmPct = function(v, plus) { return (plus && v >= 0 ? '+' : (v < 0 ? '−' : '')) + Math.abs(v).toFixed(1) + '%'; };
 const gmArrow = function(v) { return v >= 0 ? '<span class="gm-up">▲</span>' : '<span class="gm-dn">▼</span>'; };
 function gmNice(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); const f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
 
 // Applies the three filters to the sample markets and works out every figure the page shows
 function gmCompute() {
-  const win = gmWindow(), a = win[0], b = win[1], nM = b - a + 1;
-  const tf = function(m) { return GM.type === 'moto' ? m[7] / 100 : (GM.type === 'scooter' ? 1 - m[7] / 100 : 1); };
+  const fr = GM_VIEW === 'region' ? gmrFrame() : null, win = fr ? [fr.a, fr.b] : gmWindow(), a = win[0], b = win[1], nM = b - a + 1, sh = fr ? fr.sh : 12, vt = fr ? GMR.vehicle : GM.type;
+  if (fr && GMR_SRC === 'live') return gmrLiveCompute(fr);
+  const lab = fr ? gmrLabel : gmMonthLabel;
+  const tf = function(m) { return vt === 'moto' ? m[7] / 100 : (vt === 'scooter' ? 1 - m[7] / 100 : 1); };
   const sum = function(arr, f) { return arr.reduce(function(s, x) { return s + f(x); }, 0); };
   // units and EV units of one market in month i (i = -12..23; 2023 is back-cast from the 2024 level)
   const unitsAt = function(m, i) { const y = Math.floor(i / 12), mo = ((i % 12) + 12) % 12; const yr = y >= 1 ? m.u25 : (y === 0 ? m.u24 : m.u24 / (1 + m.yoy * 0.7 / 100)); return yr * GM_SEASON[mo] / 12; };
   const evAt = function(m, i) { return unitsAt(m, i) * Math.max(0.1, m.ev24 + (m.ev25 - m.ev24) * (i - 5.5) / 12) / 100; };
   const range = function(m, lo, hi, ev) { let t = 0; for (let i = lo; i <= hi; i++) t += ev ? evAt(m, i) : unitsAt(m, i); return t; };
-  const mkBase = function(noType) { return GM_MARKETS.map(function(m) { const u25 = m[3] * (noType ? 1 : tf(m)); return { name: m[0], region: m[1], iso: m[2], u25: u25, u24: u25 / (1 + m[4] / 100), yoy: m[4], ev25: m[5], ev24: m[6] }; }); };
+  const inScope = function(m) { return GM.region === 'all' || GM_SREG[m[0]] === GM.region; };
+  const mkBase = function(noType, everywhere) { return GM_MARKETS.filter(function(m) { return everywhere || inScope(m); }).map(function(m) { const u25 = m[3] * (noType ? 1 : tf(m)); return { name: m[0], region: m[1], iso: m[2], u25: u25, u24: u25 / (1 + m[4] / 100), yoy: m[4], ev25: m[5], ev24: m[6] }; }); };
   const base = mkBase(false);
   // each market over the chosen window, and over the same months one year earlier
   const mk = base.map(function(m) {
-    const u = range(m, a, b), u0 = range(m, a - 12, b - 12), e = range(m, a, b, true), e0 = range(m, a - 12, b - 12, true);
+    const u = range(m, a, b), u0 = range(m, a - sh, b - sh), e = range(m, a, b, true), e0 = range(m, a - sh, b - sh, true);
     return { name: m.name, region: m.region, iso: m.iso, u25: u, u24: u0, yoy: u0 ? (u / u0 - 1) * 100 : 0, ev25: u ? e / u * 100 : 0, ev24: u0 ? e0 / u0 * 100 : 0, evU25: e, evU24: e0 };
   });
   const T25 = sum(mk, function(m) { return m.u25; }), T24 = sum(mk, function(m) { return m.u24; });
@@ -1952,14 +2201,18 @@ function gmCompute() {
   for (let i = -12; i < 24; i++) { mTot[i] = sum(base, function(m) { return unitsAt(m, i); }); mEv[i] = sum(base, function(m) { return evAt(m, i); }); }
   const grp = function(lo, hi) { let t = 0, e = 0; for (let i = lo; i <= hi; i++) { t += mTot[i]; e += mEv[i]; } return [t, e]; };
   let labels = [], tot = [], ev = [];
-  if (GM.period === 'annual') {
+  if (fr) {   // Regional Overview: trend buckets like the Country Overview (Monthly = trailing 12 months, Quarterly = last 4 quarters, Last 6 Months, Annual = completed years)
+    if (fr.t === 'quarterly') { for (let k = 3; k >= 0; k--) { const q = Math.floor(b / 3) - k; if (q < 0) continue; const g = grp(q * 3, q * 3 + 2); labels.push('Q' + (q % 4 + 1) + ' ' + (GMR_BASE + Math.floor(q / 4))); tot.push(g[0]); ev.push(g[1]); } }
+    else if (fr.t === 'annual') { gmrDoneYears().slice().reverse().filter(function(y) { return y <= GMR.year; }).slice(-5).forEach(function(y) { const g = grp(gmrIdx(y, 1), gmrIdx(y, 12)); labels.push(String(y)); tot.push(g[0]); ev.push(g[1]); }); }
+    else { for (let i = (fr.t === 'monthly' ? Math.max(0, b - 11) : a); i <= b; i++) { labels.push(lab(i)); tot.push(mTot[i]); ev.push(mEv[i]); } }
+  } else if (GM.period === 'annual') {
     [-12, 0, 12].forEach(function(st, k) { const g = grp(st, st + 11); labels.push(String(2023 + k)); tot.push(g[0]); ev.push(g[1]); });
   } else if (GM.period === 'quarterly') {
     for (let q = a / 3; q <= (b - 2) / 3; q++) { const g = grp(q * 3, q * 3 + 2); labels.push('Q' + (q % 4 + 1) + ' ' + (2024 + Math.floor(q / 4))); tot.push(g[0]); ev.push(g[1]); }
   } else {
-    for (let i = a; i <= b; i++) { labels.push(gmMonthLabel(i)); tot.push(mTot[i]); ev.push(mEv[i]); }
+    for (let i = a; i <= b; i++) { labels.push(lab(i)); tot.push(mTot[i]); ev.push(mEv[i]); }
   }
-  const rangeLabel = gmMonthLabel(a) + ' – ' + gmMonthLabel(b);
+  const rangeLabel = a === b ? lab(a) : lab(a) + ' – ' + lab(b);
   const rank = function(list, key) { const o = {}; list.slice().sort(function(a, b) { return b[key] - a[key]; }).forEach(function(m, i) { o[m.name] = i + 1; }); return o; };
   const byU = mk.slice().sort(function(a, b) { return b.u25 - a.u25; }), r24 = rank(mk, 'u24');
   // region (or country, when one region is chosen) contribution and EV transition
@@ -1968,17 +2221,22 @@ function gmCompute() {
     groups = GM_REGIONS.map(function(r) { const g = mk.filter(function(m) { return m.region === r; }); return { name: r, color: GM_REG_COL[r], u: sum(g, function(m) { return m.u25; }), ev25: sum(g, function(m) { return m.evU25; }), ev24: sum(g, function(m) { return m.evU24; }), u24: sum(g, function(m) { return m.u24; }) }; })
       .filter(function(g) { return g.u > 0; });
   } else {
-    groups = byU.slice(0, 8).map(function(m) { return { name: m.name, color: GM_REG_COL[m.region], u: m.u25, ev25: m.evU25, ev24: m.evU24, u24: m.u24 }; });
+    groups = byU.map(function(m, i) { return { name: m.name, color: gmCol(i), u: m.u25, ev25: m.evU25, ev24: m.evU24, u24: m.u24 }; });
   }
   groups.forEach(function(g) { g.s25 = g.u ? g.ev25 / g.u * 100 : 0; g.s24 = g.u24 ? g.ev24 / g.u24 * 100 : 0; });
   groups.sort(function(a, b) { return b.u - a.u; });
   // brands / models, scaled to the chosen region and vehicle type
   const baseAll = sum(GM_MARKETS, function(m) { return m[3]; });
-  const regAll = sum(GM_MARKETS.filter(function(m) { return GM.region === 'all' || m[1] === GM.region; }), function(m) { return m[3]; });
   const curAll = sum(mkBase(true), function(m) { return range(m, a, b); }), rf = curAll / baseAll;
-  const brands = GM_BRANDS.map(function(b) { const t = GM.type === 'moto' ? b[3] / 100 : (GM.type === 'scooter' ? 1 - b[3] / 100 : 1); return { b: b[0], u: b[1] / 100 * baseAll / 1000 * rf * t, yoy: b[2] }; })
+  // growth of the whole world over the window, to carry a brand's / model's global growth over to the chosen region
+  const glob = mkBase(true, true), gNow = sum(glob, function(m) { return range(m, a, b); }), gPrev = sum(glob, function(m) { return range(m, a - sh, b - sh); });
+  const dYoy = GM.region === 'all' || !gPrev || !T24 ? 0 : (T25 / T24 - gNow / gPrev) * 100;
+  const bfit = function(name) { const t = GM_BRAND_FIT[name]; return GM.region === 'all' || !t || t[GM.region] == null ? 1 : t[GM.region]; };
+  const bnorm = GM.region === 'all' ? 1 : sum(GM_BRANDS, function(b) { return b[1]; }) / (sum(GM_BRANDS, function(b) { return b[1] * bfit(b[0]); }) || 1);
+  const brands = GM_BRANDS.map(function(b) { const t = vt === 'moto' ? b[3] / 100 : (vt === 'scooter' ? 1 - b[3] / 100 : 1); return { b: b[0], u: b[1] / 100 * baseAll / 1000 * rf * t * bfit(b[0]) * bnorm, yoy: b[2] + dYoy }; })
     .filter(function(b) { return b.u > 0.0001; }).sort(function(a, b) { return b.u - a.u; });
-  const models = GM_MODELS.filter(function(m) { return GM.type === 'all' || m[2] === GM.type; }).map(function(m) { return { b: m[0] + ' ' + m[1], u: m[3] * rf, yoy: m[4] }; }).sort(function(a, b) { return b.u - a.u; });
+  const mfit = function(name) { const t = GM_MODEL_FIT[name]; return GM.region === 'all' || !t ? 1 : (t[GM.region] == null ? 0.3 : t[GM.region]); };   // a model with a fit list is weak outside the regions listed
+  const models = GM_MODELS.filter(function(m) { return vt === 'all' || m[2] === vt; }).map(function(m) { const nm = m[0] + ' ' + m[1]; return { b: nm, u: m[3] * rf * mfit(nm), yoy: m[4] + dYoy }; }).sort(function(a, b) { return b.u - a.u; });
   return { a: a, b: b, nM: nM, rangeLabel: rangeLabel, mk: mk, byU: byU, r24: r24, T25: T25, T24: T24, E25: E25, E24: E24, labels: labels, tot: tot, ev: ev, groups: groups, brands: brands, models: models };
 }
 
@@ -1991,8 +2249,8 @@ function gmSpark(vals) {
     + '<path d="M' + pts.join('L') + 'L' + X(vals.length - 1).toFixed(1) + ' ' + H + 'L' + X(0).toFixed(1) + ' ' + H + 'Z" fill="url(#gmsg)"/><path d="M' + pts.join('L') + '" fill="none" stroke="#2F6BF0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
     + '<circle cx="' + X(vals.length - 1).toFixed(1) + '" cy="' + Y(vals[vals.length - 1]).toFixed(1) + '" r="3.4" fill="#2F6BF0"/></svg>';
 }
-function gmLineChart(d) {
-  const W = 520, H = 260, L = 42, R = 12, T = 14, B = 40, n = d.labels.length;
+function gmLineChart(d, tall, labelled) {
+  const W = 520, H = tall ? 300 : 260, L = 42, R = 12, T = 14, B = 40, n = d.labels.length;
   const top = gmNice(Math.max.apply(null, d.tot) * 1.08 || 1), X = function(i) { return L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1)); }, Y = function(v) { return T + (H - T - B) * (1 - v / top); };
   let g = '<defs><linearGradient id="gmla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6BF0" stop-opacity=".22"/><stop offset="1" stop-color="#2F6BF0" stop-opacity="0"/></linearGradient>'
     + '<linearGradient id="gmlb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20B99A" stop-opacity=".22"/><stop offset="1" stop-color="#20B99A" stop-opacity="0"/></linearGradient></defs>';
@@ -2003,6 +2261,10 @@ function gmLineChart(d) {
       + arr.map(function(v, i) { return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="' + (n > 14 ? 2.8 : 4) + '" fill="' + col + '" class="gm-dot"><title>' + d.labels[i] + ': ' + gmFmtM(v) + '</title></circle>'; }).join('');
   };
   g += line(d.tot, '#2F6BF0', 'gmla') + line(d.ev, '#20B99A', 'gmlb');
+  if (labelled && n <= 14) {   // value labels above every point (Regional Overview)
+    const lab = function(arr, cls) { return arr.map(function(v, i) { return '<text class="gm-dl ' + cls + '" x="' + X(i).toFixed(1) + '" y="' + (Y(v) - 9).toFixed(1) + '" text-anchor="middle">' + (v > 0 ? gmFmtM(v) : '0') + '</text>'; }).join(''); };
+    g += lab(d.tot, 'tot') + lab(d.ev, 'ev');
+  }
   const step = n > 14 ? 2 : 1;
   d.labels.forEach(function(l, i) { if (i % step) return; const p = l.split(' '); g += '<text class="gm-t" x="' + X(i).toFixed(1) + '" y="' + (H - 20) + '" text-anchor="middle">' + p[0] + '</text>' + (p[1] ? '<text class="gm-t" x="' + X(i).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + p[1] + '</text>' : ''); });
   return '<svg class="gm-chart" viewBox="0 0 ' + W + ' ' + H + '">' + g + '</svg>';
@@ -2060,7 +2322,7 @@ function gmTreemap(items) {
   return out;
 }
 function gmDumbbell(groups) {
-  const W = 450, rowH = 38, L = 150, R = 18, T = 8, B = 34, H = T + groups.length * rowH + B;
+  const W = 450, rowH = groups.length > 8 ? 29 : 38, L = 150, R = 18, T = 8, B = 34, H = T + groups.length * rowH + B;
   const mx = gmNice(Math.max.apply(null, groups.map(function(g) { return Math.max(g.s24, g.s25); })) * 1.15) || 1, X = function(v) { return L + v / mx * (W - L - R); };
   let g = '';
   for (let i = 0; i <= 3; i++) { const v = mx * i / 3; g += '<line class="gm-grid" x1="' + X(v).toFixed(1) + '" x2="' + X(v).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '"/><text class="gm-t" x="' + X(v).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + (v % 1 ? v.toFixed(1) : v) + '%</text>'; }
@@ -2068,14 +2330,89 @@ function gmDumbbell(groups) {
     const y = T + i * rowH + rowH / 2;
     g += '<text class="gm-t2" x="' + (L - 10) + '" y="' + (y + 4) + '" text-anchor="end">' + r.name + '</text><line class="gm-track" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/>'
       + '<line x1="' + X(r.s24).toFixed(1) + '" x2="' + X(r.s25).toFixed(1) + '" y1="' + y + '" y2="' + y + '" stroke="#2F6BF0" stroke-width="2.4"/>'
-      + '<circle cx="' + X(r.s24).toFixed(1) + '" cy="' + y + '" r="5.5" fill="#A9C6F7"><title>' + r.name + ' 2024: ' + r.s24.toFixed(1) + '%</title></circle>'
-      + '<circle cx="' + X(r.s25).toFixed(1) + '" cy="' + y + '" r="5.5" fill="#1F4FB5"><title>' + r.name + ' 2025: ' + r.s25.toFixed(1) + '%</title></circle>';
+      + '<circle cx="' + X(r.s24).toFixed(1) + '" cy="' + y + '" r="5.5" fill="#A9C6F7"><title>' + r.name + ' prior period: ' + r.s24.toFixed(1) + '%</title></circle>'
+      + '<circle cx="' + X(r.s25).toFixed(1) + '" cy="' + y + '" r="5.5" fill="#1F4FB5"><title>' + r.name + ' selected period: ' + r.s25.toFixed(1) + '%</title></circle>';
   });
   return '<svg class="gm-chart" viewBox="0 0 ' + W + ' ' + H + '">' + g + '</svg>';
 }
 
-function renderGlobalMarket() {
-  const el = document.getElementById('global-overview-content');
+// ---- Regional Overview: map limited to the selected region, sales-gradient colours, hover tooltip ----
+let GM_TIPS = {};
+function gmTip(e) {
+  let t = document.getElementById('gm-tip');
+  if (!t) { t = document.createElement('div'); t.id = 'gm-tip'; t.className = 'gm-tip'; document.body.appendChild(t); }
+  const iso = e.target && e.target.getAttribute ? e.target.getAttribute('data-iso') : null;
+  if (!iso || !GM_TIPS[iso]) { t.style.display = 'none'; return; }
+  t.innerHTML = GM_TIPS[iso]; t.style.display = 'block';
+  const w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.min(window.innerWidth - w - 8, e.clientX + 16) + 'px';
+  t.style.top = Math.min(window.innerHeight - h - 8, e.clientY + 16) + 'px';
+}
+function gmTipHide() { const t = document.getElementById('gm-tip'); if (t) t.style.display = 'none'; }
+function gmRegionMap(d, cmp) {
+  const M = GM_MAP, cs = 5.6, inRegion = {};
+  GM_MARKETS.forEach(function(m) { if (GM_SREG[m[0]] === GM.region) inRegion[m[2]] = 1; });
+  const info = {}; d.mk.forEach(function(m) { if (m.iso) info[m.iso] = m; });
+  const us = d.mk.map(function(m) { return m.u25; }), lo = us.length ? Math.min.apply(null, us) : 0, hi = us.length ? Math.max.apply(null, us) : 0;
+  GM_TIPS = {};
+  Object.keys(info).forEach(function(iso) {
+    const m = info[iso], share = d.T25 ? m.u25 / d.T25 * 100 : 0;
+    GM_TIPS[iso] = '<div class="tn">' + flagImgTag(countryCodeMap[m.name], m.name, 22) + newsEsc(m.name) + '</div>'
+      + '<div class="tr"><span>Sales</span><b>' + gmFmtM(m.u25) + '</b></div>'
+      + '<div class="tr"><span>' + cmp.lbl + '</span><b class="' + (m.yoy >= 0 ? 'up' : 'dn') + '">' + gmPct(m.yoy, true) + '</b></div>'
+      + '<div class="tr"><span>EV share</span><b>' + m.ev25.toFixed(1) + '%</b></div>'
+      + '<div class="tr"><span>Share of ' + newsEsc(GM.region) + '</span><b>' + share.toFixed(1) + '%</b></div>';
+  });
+  GM_MARKETS.forEach(function(m) { if (GM_SREG[m[0]] === GM.region && !info[m[2]]) GM_TIPS[m[2]] = '<div class="tn">' + flagImgTag(countryCodeMap[m[0]], m[0], 22) + newsEsc(m[0]) + '</div><div class="tr"><span>No sales in this period</span></div>'; });
+  let dots = '', c0 = 1e9, c1 = -1, r0 = 1e9, r1 = -1;
+  M.grid.forEach(function(row, r) {
+    for (let c = 0; c < M.cols; c++) {
+      const ch = row.charAt(c); if (ch === ' ' || ch === '.') continue;
+      const iso = M.iso[M.alpha.indexOf(ch)]; if (!iso || !inRegion[iso]) continue;
+      c0 = Math.min(c0, c); c1 = Math.max(c1, c); r0 = Math.min(r0, r); r1 = Math.max(r1, r);
+      const m = info[iso], pct = m ? (hi > lo ? 16 + 84 * Math.sqrt((m.u25 - lo) / (hi - lo)) : 100) : 0;
+      dots += '<circle class="gm-md' + (m ? '' : ' gm-x') + '"' + (m ? ' style="fill:color-mix(in srgb, var(--gm-hi) ' + pct.toFixed(0) + '%, var(--gm-lo))"' : '') + ' data-iso="' + iso + '" cx="' + (c * cs + cs / 2).toFixed(1) + '" cy="' + (r * cs + cs / 2).toFixed(1) + '" r="2.3"></circle>';
+    }
+  });
+  if (c1 < 0) return { svg: '<div class="gm-empty">No map data for this region.</div>', legend: '' };
+  const pad = 6, vb = [(c0 * cs - pad).toFixed(1), (r0 * cs - pad).toFixed(1), ((c1 - c0 + 1) * cs + 2 * pad).toFixed(1), ((r1 - r0 + 1) * cs + 2 * pad).toFixed(1)].join(' ');
+  return {
+    svg: '<svg class="gm-map gm-rmap" viewBox="' + vb + '" onmousemove="gmTip(event)" onmouseleave="gmTipHide()">' + dots + '</svg>',
+    legend: '<div class="gm-glegend"><b>Sales Volume (' + d.rangeLabel + ')</b><span class="gm-gr">' + gmFmtM(lo) + '</span><i class="gm-grad"></i><span class="gm-gr">' + gmFmtM(hi) + '</span></div>'
+  };
+}
+// A country's own outline, drawn from the same dot map (used on the Top 3 cards)
+const GM_SIL = {};
+function gmCountrySil(iso) {
+  if (!iso) return '';
+  if (GM_SIL[iso] != null) return GM_SIL[iso];
+  const M = GM_MAP, k = M.iso.indexOf(iso); if (k < 0) return (GM_SIL[iso] = '');
+  const ch = M.alpha.charAt(k), cs = 5.6, pts = []; let c0 = 1e9, c1 = -1, r0 = 1e9, r1 = -1;
+  M.grid.forEach(function(row, r) { for (let c = 0; c < M.cols; c++) if (row.charAt(c) === ch) { pts.push([c, r]); c0 = Math.min(c0, c); c1 = Math.max(c1, c); r0 = Math.min(r0, r); r1 = Math.max(r1, r); } });
+  if (!pts.length) return (GM_SIL[iso] = '');
+  return (GM_SIL[iso] = '<svg viewBox="' + (c0 * cs - 2) + ' ' + (r0 * cs - 2) + ' ' + ((c1 - c0 + 1) * cs + 4) + ' ' + ((r1 - r0 + 1) * cs + 4) + '">' + pts.map(function(q) { return '<circle cx="' + (q[0] * cs + cs / 2) + '" cy="' + (q[1] * cs + cs / 2) + '" r="2.4"/>'; }).join('') + '</svg>');
+}
+function gmTop3Card(d, cmp) {
+  const rows = d.byU.slice(0, 3), T = d.T25 || 1;
+  const body = rows.length ? '<div class="t3">' + rows.map(function(m, i) {
+    const share = m.u25 / T * 100;
+    return '<div class="t3-row"><div class="t3-sil">' + gmCountrySil(m.iso) + '</div>'
+      + '<div class="t3-top"><span class="t3-medal r' + (i + 1) + '">' + (i + 1) + '</span><span class="t3-flag">' + flagImgTag(countryCodeMap[m.name], m.name, 60) + '</span><span class="t3-name">' + newsEsc(m.name) + '</span></div>'
+      + '<div class="t3-mid"><div class="t3-k"><div class="t3-v">' + gmFmtM(m.u25) + '</div><div class="t3-l">Sales</div></div>'
+      + '<div class="t3-k"><div class="t3-v ' + (m.yoy >= 0 ? 'up' : 'dn') + '">' + gmArrow(m.yoy) + ' ' + gmPct(m.yoy, true) + '</div><div class="t3-l">' + cmp.lbl + '</div></div></div>'
+      + '<div class="t3-bar"><span><i style="width:' + Math.max(3, Math.min(100, share)).toFixed(1) + '%"></i></span><b>' + share.toFixed(1) + '%</b></div></div>';
+  }).join('') + '</div>' : '<div class="gm-empty">No markets for this selection.</div>';
+  return '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="globe" class="gm-hi"></i>Top 3 Countries</span></div>' + body + '</div>';
+}
+function renderGlobalMarket() { gmRenderPage('global-overview-content'); }
+function gmRerender() { if (GM_VIEW === 'region') renderRegionMarket(); else renderGlobalMarket(); }
+// One engine draws both pages. The Regional Overview is the same page with every figure limited to the countries of one region.
+function gmRenderPage(elId) {
+  const isReg = elId === 'region-overview-content';
+  GM_VIEW = isReg ? 'region' : 'global';
+  GM.region = isReg && GM_REGION_SEL ? GM_REGION_SEL : 'all';
+  if (isReg) { gmrEnsure(); if (GMR.vehicle !== 'all' && gmVehicleOptions(GM.region).indexOf(GMR.vehicle) < 0) GMR.vehicle = 'all'; }   // keep only vehicle types that exist in this region
+  const el = document.getElementById(elId);
   if (!el) return;
   const d = gmCompute(), regLabel = GM.region === 'all' ? 'Global' : GM.region;
   const yoy = d.T24 ? (d.T25 / d.T24 - 1) * 100 : 0, evS = d.T25 ? d.E25 / d.T25 * 100 : 0, evS24 = d.T24 ? d.E24 / d.T24 * 100 : 0;
@@ -2089,65 +2426,80 @@ function renderGlobalMarket() {
   const presets = [['FY 2024', 0, 11], ['H1 2025', 12, 17], ['H2 2025', 18, 23], ['FY 2025', 12, 23], ['All 24 months', 0, 23]];
   const last6 = GM.period === 'last6';
   const hint = { monthly: 'Every month in the range', last6: 'Six months ending with the “To” month', quarterly: 'Widened to whole quarters', annual: 'Widened to whole calendar years' }[GM.period];
+  const cmp = isReg ? GM_CMP[GMR.type] : GM_CMP.monthly;
   let html = '<div class="gm">'
-    + '<div class="gm-ctrl"><div class="gm-crow">'
+    + (isReg ? gmrFilterPaneHtml() : '<div class="gm-ctrl"><div class="gm-crow">'
     + '<div class="gm-fg"><span class="gm-fl"><i data-lucide="sliders-horizontal"></i>Period</span>' + pill('period', 'monthly', 'Monthly') + pill('period', 'last6', 'Last 6 Months') + pill('period', 'quarterly', 'Quarterly') + pill('period', 'annual', 'Annual') + '</div><span class="gm-fsep"></span>'
     + '<div class="gm-fg"><span class="gm-fl"><i data-lucide="bike"></i>Vehicle Type</span>' + pill('type', 'all', 'All 2W') + pill('type', 'moto', 'Motorcycle') + pill('type', 'scooter', 'Scooter') + '</div></div>'
     + '<div class="gm-crow gm-trow"><div class="gm-fg"><span class="gm-fl"><i data-lucide="calendar-range"></i>Time Period</span>'
     + '<label class="gm-sl">From<select class="gm-sel"' + (last6 ? ' disabled title="Last 6 Months always ends at the To month"' : '') + ' onchange="gmFrom(this.value)">' + monOpts(GM.from) + '</select></label><span class="gm-to">→</span>'
     + '<label class="gm-sl">To<select class="gm-sel" onchange="gmTo(this.value)">' + monOpts(GM.to) + '</select></label></div><span class="gm-fsep"></span>'
     + '<div class="gm-fg gm-presets">' + presets.map(function(p) { return '<button class="gm-cb' + (GM.from === p[1] && GM.to === p[2] ? ' on' : '') + '" onclick="gmPreset(' + p[1] + ',' + p[2] + ')">' + p[0] + '</button>'; }).join('') + '</div>'
-    + '<span class="gm-note">' + d.nM + ' month' + (d.nM > 1 ? 's' : '') + ' shown · ' + hint + '</span></div></div>'
-    + '<div class="gm-title-row"><h1 class="gm-h1">' + regLabel + ' Two-Wheeler Market</h1><div class="gm-tr-r"><span class="gm-date"><i data-lucide="calendar"></i>' + range + '</span><span class="gm-sample" title="The figures on this page are placeholder sample data until the database is connected">Sample data</span></div></div>';
+    + '<span class="gm-note">' + d.nM + ' month' + (d.nM > 1 ? 's' : '') + ' shown · ' + hint + '</span></div></div>')
+    + '<div class="gm-title-row"><h1 class="gm-h1">' + regLabel + ' Two-Wheeler Market</h1><div class="gm-tr-r"><span class="gm-date"><i data-lucide="calendar"></i>' + range + '</span>' + (isReg ? (GMR_SRC === 'failed' ? '<span class="gm-sample" title="Live data is unavailable right now, so placeholder figures are shown">Live data unavailable</span>' : '') : '<span class="gm-sample" title="The figures on this page are placeholder sample data until the database is connected">Sample data</span>') + '</div></div>';
 
   // 2) KPI row
-  html += '<div class="gm-kpis">'
-    + '<div class="gm-kpi gm-kpi-wide"><span class="gm-kic" style="background:rgba(47,107,240,.12);color:#2F6BF0"><i data-lucide="bike"></i></span><div class="gm-kbody"><div class="gm-kl">' + regLabel + ' 2W Sales</div><div class="gm-kv">' + gmM1(d.T25) + '</div><div class="gm-kd ' + (yoy >= 0 ? 'up' : 'dn') + '">vs. LY: ' + gmPct(yoy, true) + ' ' + gmArrow(yoy) + '</div></div>' + gmSpark(monthlySpark) + '</div>'
-    + '<div class="gm-kpi"><span class="gm-kic" style="background:rgba(7,150,83,.12);color:#079653"><i data-lucide="trending-up"></i></span><div class="gm-kbody"><div class="gm-kl">YoY Growth</div><div class="gm-kv ' + (yoy >= 0 ? 'up' : 'dn') + '">' + gmPct(yoy, true) + '</div></div></div>'
+  html += '<div class="gm-kpis' + (isReg ? ' gm-kreg' : '') + '">'
+    + '<div class="gm-kpi gm-kpi-wide"><span class="gm-kic" style="background:rgba(47,107,240,.12);color:#2F6BF0"><i data-lucide="bike"></i></span><div class="gm-kbody"><div class="gm-kl">' + regLabel + ' 2W Sales</div><div class="gm-kv">' + gmM1(d.T25) + '</div><div class="gm-kd ' + (yoy >= 0 ? 'up' : 'dn') + '">vs. ' + cmp.ly + ': ' + gmPct(yoy, true) + ' ' + gmArrow(yoy) + '</div></div>' + gmSpark(monthlySpark) + '</div>'
+    + '<div class="gm-kpi"><span class="gm-kic" style="background:rgba(7,150,83,.12);color:#079653"><i data-lucide="trending-up"></i></span><div class="gm-kbody"><div class="gm-kl">' + cmp.lbl + '</div><div class="gm-kv ' + (yoy >= 0 ? 'up' : 'dn') + '">' + gmPct(yoy, true) + '</div></div></div>'
     + '<div class="gm-kpi"><span class="gm-kic" style="background:rgba(32,185,154,.14);color:#20B99A"><i data-lucide="leaf"></i></span><div class="gm-kbody"><div class="gm-kl">EV 2W Share</div><div class="gm-kv">' + evS.toFixed(1) + '%</div></div></div>'
     + '<div class="gm-kpi"><span class="gm-kic" style="background:rgba(8,145,178,.13);color:#0891b2"><i data-lucide="globe"></i></span><div class="gm-kbody"><div class="gm-kl">Markets Covered</div><div class="gm-kv">' + d.mk.length + '</div></div></div>'
     + '<div class="gm-kpi"><span class="gm-kic" style="background:rgba(245,166,35,.16);color:#d97a06"><i data-lucide="trophy"></i></span><div class="gm-kbody"><div class="gm-kl">Market Leader</div><div class="gm-kv gm-lead">' + (leader ? leader.name + ' ' + flagImgTag(countryCodeMap[leader.name], leader.name, 26) : '–') + '</div></div></div>'
     + '</div>';
 
-  // 3) momentum + opportunity
-  html += '<div class="gm-row gm-r2">'
+  // 3) momentum + (opportunity | footprint)
+  const tm = gmTreemap(d.groups), top = d.byU[0];
+  const footCard = function(big) {
+    if (isReg) {
+      const mp = gmRegionMap(d, cmp);
+      return '<div class="gm-card gm-bigmap"><div class="gm-head"><span class="gm-ht"><i data-lucide="map" class="gm-hi"></i>' + regLabel + ' Market Footprint</span></div><div class="gm-foot"><div class="gm-mapwrap">' + mp.svg + '</div>' + mp.legend + '</div>'
+        + '<div class="gm-chip"><i data-lucide="map-pin"></i>Top market: ' + (top ? newsEsc(top.name) : '–') + ' &nbsp;|&nbsp; ' + (top && d.T25 ? (top.u25 / d.T25 * 100).toFixed(1) : '0.0') + '% of ' + newsEsc(GM.region) + ' sales</div></div>';
+    }
+    return '<div class="gm-card' + (big ? ' gm-bigmap' : '') + '"><div class="gm-head"><span class="gm-ht"><i data-lucide="map" class="gm-hi"></i>' + (isReg ? 'Global' : regLabel) + ' Market Footprint</span>' + (isReg ? '<span class="gm-leg">' + regLabel + ' markets highlighted</span>' : '') + '</div><div class="gm-foot"><div class="gm-mapwrap">' + gmMap(d) + '</div>'
+      + '<div class="gm-mleg"><b>Sales Volume</b><div><i class="gm-h"></i>High</div><div><i class="gm-m"></i>Medium</div><div><i class="gm-l"></i>Low</div></div></div>'
+      + '<div class="gm-chip"><i data-lucide="map-pin"></i>Top market: ' + (top ? top.name : '–') + ' &nbsp;|&nbsp; ' + (top && d.T25 ? (top.u25 / d.T25 * 100).toFixed(1) : '0.0') + '% of ' + (GM.region === 'all' ? 'global' : GM.region) + ' sales</div></div>';
+  };
+  html += '<div class="gm-row ' + (isReg ? 'gm-r2 gm-r2m' : 'gm-r2') + '">'
     + '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="activity" class="gm-hi"></i>' + regLabel + ' Sales Momentum</span><span class="gm-leg"><i style="background:#2F6BF0"></i>Total 2W<i style="background:#20B99A"></i>Electric 2W</span></div>'
-      + '<div class="gm-mom"><div class="gm-momchart">' + gmLineChart(d) + '</div><div class="gm-momside">'
-        + '<div><div class="gm-ml">Total 2W</div><div class="gm-mv">' + gmM1(d.T25) + '</div><div class="gm-mc ' + (yoy >= 0 ? 'up' : 'dn') + '">' + gmPct(yoy, true) + ' YoY</div></div>'
-        + '<div><div class="gm-ml">Electric 2W</div><div class="gm-mv">' + gmFmtM(d.E25) + '</div><div class="gm-mc ' + (evYoy >= 0 ? 'up' : 'dn') + '">' + gmPct(evYoy, true) + ' YoY</div></div></div></div></div>'
-    + '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="target" class="gm-hi"></i>' + regLabel + ' Market Opportunity</span></div><div class="gm-opp"><div class="gm-oppchart">' + gmBubbleChart(d) + '</div>'
-      + '<div class="gm-oleg">' + GM_REGIONS.map(function(r) { return '<div><i style="background:' + GM_REG_COL[r] + '"></i>' + r + '</div>'; }).join('') + '</div></div></div>'
+      + '<div class="gm-mom"><div class="gm-momchart">' + gmLineChart(d, isReg, isReg) + '</div><div class="gm-momside">'
+        + '<div><div class="gm-ml">Total 2W</div><div class="gm-mv">' + gmM1(d.T25) + '</div><div class="gm-mc ' + (yoy >= 0 ? 'up' : 'dn') + '">' + gmPct(yoy, true) + ' ' + cmp.w + '</div></div>'
+        + '<div><div class="gm-ml">Electric 2W</div><div class="gm-mv">' + gmFmtM(d.E25) + '</div><div class="gm-mc ' + (evYoy >= 0 ? 'up' : 'dn') + '">' + gmPct(evYoy, true) + ' ' + cmp.w + '</div></div></div></div></div>'
+    + (isReg ? footCard(true)
+      : '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="target" class="gm-hi"></i>' + regLabel + ' Market Opportunity</span></div><div class="gm-opp"><div class="gm-oppchart">' + gmBubbleChart(d) + '</div>'
+        + '<div class="gm-oleg">' + GM_REGIONS.map(function(r) { return '<div><i style="background:' + GM_REG_COL[r] + '"></i>' + r + '</div>'; }).join('') + '</div></div></div>')
     + '</div>';
 
-  // 4) footprint, contribution, EV transition, EV share
-  const tm = gmTreemap(d.groups), top = d.byU[0];
-  html += '<div class="gm-row gm-r3">'
-    + '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="map" class="gm-hi"></i>' + regLabel + ' Market Footprint</span></div><div class="gm-foot"><div class="gm-mapwrap">' + gmMap(d) + '</div>'
-      + '<div class="gm-mleg"><b>Sales Volume</b><div><i class="gm-h"></i>High</div><div><i class="gm-m"></i>Medium</div><div><i class="gm-l"></i>Low</div></div></div>'
-      + '<div class="gm-chip"><i data-lucide="map-pin"></i>Top market: ' + (top ? top.name : '–') + ' &nbsp;|&nbsp; ' + (top && d.T25 ? (top.u25 / d.T25 * 100).toFixed(1) : '0.0') + '% of ' + (GM.region === 'all' ? 'global' : 'regional') + ' sales</div></div>'
+  // 4) (footprint), contribution, EV transition, EV share
+  html += '<div class="gm-row ' + (isReg ? 'gm-r3b' : 'gm-r3') + '">'
+    + (isReg ? '' : footCard(false))
     + '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="layout-grid" class="gm-hi"></i>' + (GM.region === 'all' ? 'Regional' : 'Country') + ' Contribution</span></div><div class="gm-tree">'
-      + tm.map(function(r) { const share = r.it.u / (d.T25 || 1) * 100; return '<div class="gm-tile' + (r.w < 24 || r.h < 22 ? ' sm' : '') + '" style="left:' + r.x.toFixed(2) + '%;top:' + r.y.toFixed(2) + '%;width:' + r.w.toFixed(2) + '%;height:' + r.h.toFixed(2) + '%;background:' + r.it.color + '" title="' + r.it.name + ': ' + gmFmtM(r.it.u) + '"><div class="gm-tn">' + r.it.name + '</div><div class="gm-tp">' + share.toFixed(1) + '%</div></div>'; }).join('')
+      + tm.map(function(r) { const share = r.it.u / (d.T25 || 1) * 100; const tn = r.w < 12 ? (GM_ISO[r.it.name] || r.it.name.slice(0, 3).toUpperCase()) : r.it.name, nl = Math.max.apply(null, tn.split(' ').map(function(w) { return w.length; })); return '<div class="gm-tile' + (r.w < 24 || r.h < 22 ? ' sm' : '') + '" style="--nl:' + nl + ';left:' + r.x.toFixed(2) + '%;top:' + r.y.toFixed(2) + '%;width:' + r.w.toFixed(2) + '%;height:' + r.h.toFixed(2) + '%;background:' + r.it.color + '" title="' + r.it.name + ': ' + gmFmtM(r.it.u) + '"><div class="gm-tn">' + tn + '</div><div class="gm-tp">' + share.toFixed(1) + '%</div></div>'; }).join('')
     + '</div></div>'
-    + '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="zap" class="gm-hi"></i>EV Transition Across ' + (GM.region === 'all' ? 'Regions' : 'Markets') + '</span><span class="gm-leg"><i style="background:#A9C6F7"></i>Prior year<i style="background:#1F4FB5"></i>Selected period</span></div><div class="gm-dumb">' + gmDumbbell(d.groups.slice(0, 8)) + '</div></div>'
-    + '<div class="gm-card gm-evcard"><span class="gm-kic" style="background:rgba(32,185,154,.14);color:#20B99A"><i data-lucide="leaf"></i></span><div class="gm-evl">' + regLabel + ' EV Share</div><div class="gm-evv">' + evS.toFixed(1) + '%</div><div class="gm-evd ' + (evS - evS24 >= 0 ? 'up' : 'dn') + '">(' + (evS - evS24 >= 0 ? '+' : '−') + Math.abs(evS - evS24).toFixed(1) + ' pp YoY)</div></div>'
+    + '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="zap" class="gm-hi"></i>EV Transition Across ' + (GM.region === 'all' ? 'Regions' : 'Markets') + '</span><span class="gm-leg"><i style="background:#A9C6F7"></i>' + cmp.prior + '<i style="background:#1F4FB5"></i>Selected period</span></div><div class="gm-dumb">' + gmDumbbell(isReg ? d.groups : d.groups.slice(0, 8)) + '</div></div>'
+    + '<div class="gm-card gm-evcard"><span class="gm-kic" style="background:rgba(32,185,154,.14);color:#20B99A"><i data-lucide="leaf"></i></span><div class="gm-evl">' + regLabel + ' EV Share</div><div class="gm-evv">' + evS.toFixed(1) + '%</div><div class="gm-evd ' + (evS - evS24 >= 0 ? 'up' : 'dn') + '">(' + (evS - evS24 >= 0 ? '+' : '−') + Math.abs(evS - evS24).toFixed(1) + ' pp ' + cmp.w + ')</div></div>'
     + '</div>';
 
   // 5) tables
-  const top10 = d.byU.slice(0, 10), mxU = top10.length ? top10[0].u25 : 1;
-  const brands = d.brands.slice(0, 10), models = d.models.slice(0, 10);
+  const yc = function(v) { return v == null ? '<td class="r">–</td>' : '<td class="r ' + (v >= 0 ? 'up' : 'dn') + '">' + gmPct(v, true) + ' ' + gmArrow(v) + '</td>'; };
+  const bu = isReg ? function(u, dp) { return u >= 1 ? u.toFixed(dp) + 'M' : Math.round(u * 1000) + 'K'; } : function(u, dp) { return u.toFixed(dp); };   // Regional: small figures in thousands
+  const nMk = isReg ? 3 : 10, nBr = isReg ? 5 : 10, top10 = d.byU.slice(0, nMk), mxU = top10.length ? top10[0].u25 : 1;
+  const brands = d.brands.slice(0, nBr), models = d.models.slice(0, 10), evBrands = d.evBrands ? d.evBrands.slice(0, 3) : null;
   const tbl = function(rows, cols, empty) { return rows.length ? '<table class="gm-tbl"><thead><tr>' + cols.map(function(c, i) { return '<th' + (i > 1 ? ' class="r"' : '') + '>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table>' : '<div class="gm-empty">' + empty + '</div>'; };
-  html += '<div class="gm-row gm-r4">'
-    + '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="trophy" class="gm-hi"></i>Top 10 Markets</span></div>'
+  html += '<div class="gm-row ' + (isReg ? 'gm-r4m' : 'gm-r4') + '">'
+    + (isReg ? gmTop3Card(d, cmp) : '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="trophy" class="gm-hi"></i>Top ' + nMk + ' Markets</span></div>'
       + tbl(top10.map(function(m, i) {
           const mv = (d.r24[m.name] || i + 1) - (i + 1);
           return '<tr><td class="n"><span class="gm-rk' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</span></td><td class="nm">' + flagImgTag(countryCodeMap[m.name], m.name, 18) + ' ' + m.name + '</td><td class="bar"><span class="gm-bar"><i style="width:' + Math.max(4, m.u25 / mxU * 100).toFixed(1) + '%"></i></span><b>' + gmFmtM(m.u25) + '</b></td>'
             + '<td class="r ' + (m.yoy >= 0 ? 'up' : 'dn') + '">' + gmPct(m.yoy, true) + ' ' + gmArrow(m.yoy) + '</td><td class="r">' + m.ev25.toFixed(1) + '%</td>'
             + '<td class="r ' + (mv > 0 ? 'up' : (mv < 0 ? 'dn' : '')) + '">' + (mv > 0 ? '▲ +' + mv : (mv < 0 ? '▼ −' + Math.abs(mv) : '–')) + '</td></tr>';
-        }), ['#', 'Country', 'Sales', 'YoY Growth', 'EV Share', 'vs. LY'], 'No markets for this selection.') + '</div>'
-    + '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="award" class="gm-hi"></i>Top 10 Brands</span></div>'
-      + tbl(brands.map(function(b, i) { return '<tr><td class="n"><span class="gm-rk' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</span></td><td class="nm">' + b.b + '</td><td class="r">' + b.u.toFixed(1) + '</td><td class="r ' + (b.yoy >= 0 ? 'up' : 'dn') + '">' + gmPct(b.yoy, true) + ' ' + gmArrow(b.yoy) + '</td></tr>'; }), ['#', 'Brand', 'Sales (Mn)', 'YoY Growth'], 'No brands for this selection.') + '</div>'
+        }), ['#', 'Country', 'Sales', cmp.lbl, 'EV Share', 'vs. ' + cmp.ly], 'No markets for this selection.') + '</div>')
+    + (isReg ? '<div class="gm-stack">' : '')
+    + '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="award" class="gm-hi"></i>Top ' + nBr + ' Brands' + (isReg ? ' (Overall)' : '') + '</span></div>'
+      + tbl(brands.map(function(b, i) { return '<tr><td class="n"><span class="gm-rk' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</span></td><td class="nm">' + b.b + '</td><td class="r">' + bu(b.u, 1) + '</td>' + yc(b.yoy) + '</tr>'; }), ['#', 'Brand', isReg ? 'Sales' : 'Sales (Mn)', cmp.lbl], 'No brands for this selection.') + '</div>'
+    + (isReg ? '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="zap" class="gm-hi"></i>Top 3 Brands (EV)</span></div>'
+      + (evBrands ? tbl(evBrands.map(function(b, i) { return '<tr><td class="n"><span class="gm-rk' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</span></td><td class="nm">' + b.b + '</td><td class="r">' + bu(b.u, 1) + '</td>' + yc(b.yoy) + '</tr>'; }), ['#', 'Brand', 'EV Sales', cmp.lbl], 'No electric sales for this selection.') : '<div class="gm-empty">EV brand data is not available right now.</div>') + '</div></div>' : '')
     + '<div class="gm-card"><div class="gm-head"><span class="gm-ht"><i data-lucide="bike" class="gm-hi"></i>Top 10 Models</span></div>'
-      + tbl(models.map(function(m, i) { return '<tr><td class="n"><span class="gm-rk' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</span></td><td class="nm">' + m.b + '</td><td class="r">' + m.u.toFixed(2) + '</td><td class="r ' + (m.yoy >= 0 ? 'up' : 'dn') + '">' + gmPct(m.yoy, true) + ' ' + gmArrow(m.yoy) + '</td></tr>'; }), ['#', 'Model', 'Sales (Mn)', 'YoY Growth'], 'No models for this selection.') + '</div>'
+      + tbl(models.map(function(m, i) { return '<tr><td class="n"><span class="gm-rk' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</span></td><td class="nm">' + m.b + '</td><td class="r">' + bu(m.u, 2) + '</td>' + yc(m.yoy) + '</tr>'; }), ['#', 'Model', isReg ? 'Sales' : 'Sales (Mn)', cmp.lbl], 'No models for this selection.') + '</div>'
     + '</div></div>';
   el.innerHTML = html;
   if (window.lucide) lucide.createIcons();
@@ -2518,8 +2870,8 @@ function showGlobalOverview(e) {
 // region-scoped version of the Global Overview page (same layout, region-specific data).
 function selectRegion(region, e) {
   if (e) e.stopPropagation();
-  const data = getRegionOverviewData(region);
-  if (!data) return;
+  if (!countryDirectory.some(function(c) { return c.region === region; })) return;
+  GM_REGION_SEL = region;
 
   const slug = slugifyRegion(region);
   const list = document.getElementById('list-' + slug);
@@ -2537,7 +2889,7 @@ function selectRegion(region, e) {
 
   document.getElementById('breadcrumb-current').textContent = region + ' Overview';
   setViewMode('region');
-  renderOverviewContent('region-overview-content', data);
+  renderRegionMarket();
   showPanel('region-overview');
 }
 
@@ -5343,7 +5695,7 @@ function pmCardHtml(it, cur) {
     ? '<img src="' + pmEsc(pmPhotoSrc(it[3])) + '" alt="' + pmEsc(it[0] + ' ' + it[1]) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
     : '';
   const c = it[6] || cur;
-  return '<div class="pm-card"><div class="pm-img"><i data-lucide="bike" class="pm-ph"></i>' + img + (it[7] ? '<span class="pm-chip">' + pmEsc(it[7] + (it[8] ? ' · ' + it[8] : '')) + '</span>' : '') + '</div>'
+  return '<div class="pm-card"><div class="pm-img"><i data-lucide="bike" class="pm-ph"></i>' + img + '' + '</div>'
     + '<div class="pm-brand">' + pmEsc(it[0]) + '</div>'
     + '<div class="pm-model" title="' + pmEsc(it[1]) + '">' + pmEsc(it[1]) + '</div>'
     + '<div class="pm-price">' + (c ? '<span>' + pmEsc(c) + '</span>' : '') + it[2].toLocaleString('en-US') + '</div>'
@@ -5397,7 +5749,6 @@ function pmRenderSpecPage(el, d) {
     + '<div class="sp-hero"><div class="sp-photo"><i data-lucide="bike" class="pm-ph"></i>' + (it[3] ? '<img src="' + pmEsc(pmPhotoSrc(it[3])) + '" alt="' + pmEsc(it[0] + ' ' + it[1]) + '" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</div>'
     + '<div class="sp-meta"><div class="pm-brand">' + pmEsc(it[0]) + '</div><div class="sp-model">' + pmEsc(it[1]) + '</div>'
     + '<div class="pm-price">' + (c ? '<span>' + pmEsc(c) + '</span>' : '') + it[2].toLocaleString('en-US') + '</div>'
-    + (it[7] ? '<div style="margin-top:10px"><span class="pm-chip" style="position:static;display:inline-block">' + pmEsc(it[7] + (it[8] ? ' · ' + it[8] : '')) + '</span></div>' : '')
     + '<div class="sp-sub">' + n + ' attributes in ' + secs.length + ' sections · <a href="https://fasterwheeler.com/' + pmEsc(it[5]) + '" target="_blank" rel="noopener">Source page</a></div></div></div>'
     + '<div class="sp-grid">' + secs.map(function(sec) {
         return '<div class="sp-sec"><h3>' + pmEsc(sec[0]) + '</h3>' + sec[1].map(function(r) { return '<div class="sp-row"><span class="sp-k">' + pmEsc(r[0]) + '</span><span class="sp-v">' + pmEsc(r[1]) + '</span></div>'; }).join('') + '</div>';
@@ -6407,11 +6758,36 @@ function mcHeroCard(country, dim, sec, kind, n) {
     + '<svg class="mc-chart" viewBox="0 0 ' + W + ' ' + H + '">' + svg + '</svg>' + mcSubtitle(dim) + '</div>';
 }
 
+// Latest exchange rate from the database (fact_macro, ind_code = 'Exchange_Rate', local currency per US$).
+// It replaces the embedded snapshot for the selected country; if the database has nothing, the snapshot stays.
+const MC_FX_DONE = {};   // country -> true once the database has been asked
+async function mcLoadLiveFx(country) {
+  if (!SUPABASE_URL || MC_FX_DONE[country]) return;
+  MC_FX_DONE[country] = true;
+  try {
+    if (!countryWbCodeLoaded) await loadCountryWbCodes();
+    const wb = COUNTRY_WB_CODE[country];
+    if (!wb) return;
+    const url = SUPABASE_URL + '/rest/v1/fact_macro?wb_code=eq.' + encodeURIComponent(wb) + '&ind_code=eq.Exchange_Rate&value=not.is.null&select=period_date,value&order=period_date.desc&limit=1';
+    const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY } });
+    const rows = await res.json();
+    if (!res.ok || !Array.isArray(rows) || !rows.length) return;
+    const v = +rows[0].value, d = String(rows[0].period_date).slice(0, 10);
+    if (!isFinite(v)) return;
+    const F = MACRO_FACT[country] || (MACRO_FACT[country] = {});
+    F['021_Exchange_Rate'] = [[d, v]];
+    if (currentCountry === country && currentSubTab === 'macro') renderMacroeconomics();
+  } catch (e) {
+    MC_FX_DONE[country] = false;   // let the next visit try again
+  }
+}
+
 function renderMacroeconomics() {
   const el = document.getElementById('macro-content');
   const country = currentCountry;
   if (!MACRO_FACT[country]) {
     el.innerHTML = '<div class="mc-empty">No macroeconomic data available for ' + mcEsc(country) + '.</div>';
+    mcLoadLiveFx(country);
     return;
   }
   const byType = {}, F = MACRO_FACT[country];
@@ -6436,6 +6812,7 @@ function renderMacroeconomics() {
   html += '</div>';
   el.innerHTML = html;
   if (window.lucide) lucide.createIcons();
+  mcLoadLiveFx(country);
 }
 
 
