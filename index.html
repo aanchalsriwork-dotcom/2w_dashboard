@@ -6758,27 +6758,48 @@ function mcHeroCard(country, dim, sec, kind, n) {
     + '<svg class="mc-chart" viewBox="0 0 ' + W + ' ' + H + '">' + svg + '</svg>' + mcSubtitle(dim) + '</div>';
 }
 
-// Latest exchange rate from the database (fact_macro, ind_code = 'Exchange_Rate', local currency per US$).
-// It replaces the embedded snapshot for the selected country; if the database has nothing, the snapshot stays.
-const MC_FX_DONE = {};   // country -> true once the database has been asked
+// Indicators read live from the database (fact_macro). For each one the newest row for the country replaces the
+// embedded snapshot; if the database has nothing, the snapshot stays.
+//   db   = ind_code pattern in fact_macro (case-insensitive; * = any text)
+//   card = the Macro card that shows it (code in dim_macro)
+const MC_LIVE = [
+  { db: '*Exchange_Rate*', card: '021_Exchange_Rate' },
+  { db: 'Petrol_Price',    card: '012_Petrol_Price' },      // card "Petrol / Gasoline"
+  { db: 'Diesel_Price',    card: '013_Gasoline_Price' }     // card "Diesel Price" (its code in dim_macro says Gasoline)
+];
+const MC_LIVE_DONE = {};   // country -> true once the database has been asked
+
+// Newest non-empty value for one country + one indicator, or null
+async function mcFetchLatest(wb, pattern) {
+  const url = SUPABASE_URL + '/rest/v1/fact_macro?wb_code=eq.' + encodeURIComponent(wb) + '&ind_code=ilike.' + encodeURIComponent(pattern).replace(/%2A/g, '*')
+    + '&value=not.is.null&select=period_date,value&order=period_date.desc&limit=1';
+  const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY } });
+  const rows = await res.json();
+  if (!res.ok || !Array.isArray(rows) || !rows.length) return null;
+  const v = +rows[0].value;
+  return isFinite(v) ? [String(rows[0].period_date).slice(0, 10), v] : null;
+}
+
 async function mcLoadLiveFx(country) {
-  if (!SUPABASE_URL || MC_FX_DONE[country]) return;
-  MC_FX_DONE[country] = true;
+  if (!SUPABASE_URL || MC_LIVE_DONE[country]) return;
+  MC_LIVE_DONE[country] = true;
   try {
     if (!countryWbCodeLoaded) await loadCountryWbCodes();
     const wb = COUNTRY_WB_CODE[country];
     if (!wb) return;
-    const url = SUPABASE_URL + '/rest/v1/fact_macro?wb_code=eq.' + encodeURIComponent(wb) + '&ind_code=ilike.*Exchange_Rate*&value=not.is.null&select=period_date,value&order=period_date.desc&limit=1';
-    const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY } });
-    const rows = await res.json();
-    if (!res.ok || !Array.isArray(rows) || !rows.length) { console.warn('Macro: no live exchange rate returned for ' + country + ', showing the saved value'); return; }
-    const v = +rows[0].value, d = String(rows[0].period_date).slice(0, 10);
-    if (!isFinite(v)) return;
-    const F = MACRO_FACT[country] || (MACRO_FACT[country] = {});
-    F['021_Exchange_Rate'] = [[d, v]];
-    if (currentCountry === country && currentSubTab === 'macro') renderMacroeconomics();
+    // one small request per indicator; a failure in one does not affect the others
+    const got = await Promise.all(MC_LIVE.map(function(m) { return mcFetchLatest(wb, m.db).catch(function() { return null; }); }));
+    let changed = false;
+    got.forEach(function(pt, i) {
+      if (!pt) return;
+      const F = MACRO_FACT[country] || (MACRO_FACT[country] = {});
+      F[MC_LIVE[i].card] = [pt];
+      changed = true;
+    });
+    if (!changed) console.warn('Macro: no live values returned for ' + country + ', showing the saved values');
+    if (changed && currentCountry === country && currentSubTab === 'macro') renderMacroeconomics();
   } catch (e) {
-    MC_FX_DONE[country] = false;   // let the next visit try again
+    MC_LIVE_DONE[country] = false;   // let the next visit try again
   }
 }
 
