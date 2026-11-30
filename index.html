@@ -6768,10 +6768,10 @@ async function mcLoadLiveFx(country) {
     if (!countryWbCodeLoaded) await loadCountryWbCodes();
     const wb = COUNTRY_WB_CODE[country];
     if (!wb) return;
-    const url = SUPABASE_URL + '/rest/v1/fact_macro?wb_code=eq.' + encodeURIComponent(wb) + '&ind_code=eq.Exchange_Rate&value=not.is.null&select=period_date,value&order=period_date.desc&limit=1';
+    const url = SUPABASE_URL + '/rest/v1/fact_macro?wb_code=eq.' + encodeURIComponent(wb) + '&ind_code=ilike.*Exchange_Rate*&value=not.is.null&select=period_date,value&order=period_date.desc&limit=1';
     const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY } });
     const rows = await res.json();
-    if (!res.ok || !Array.isArray(rows) || !rows.length) return;
+    if (!res.ok || !Array.isArray(rows) || !rows.length) { console.warn('Macro: no live exchange rate returned for ' + country + ', showing the saved value'); return; }
     const v = +rows[0].value, d = String(rows[0].period_date).slice(0, 10);
     if (!isFinite(v)) return;
     const F = MACRO_FACT[country] || (MACRO_FACT[country] = {});
