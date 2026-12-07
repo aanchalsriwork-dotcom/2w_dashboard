@@ -1,4 +1,4 @@
-name: Fuelprice-data-refresh
+name: Fuel-price-data-refresh
 
 on:
   # Run automatically every 3 days
